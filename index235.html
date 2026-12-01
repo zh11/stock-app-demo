@@ -635,6 +635,9 @@
     .macro-bb-ask-dock .macro-ask-box{margin-top:0;padding-top:0;border-top:none}
     .macro-bb-ask-dock .macro-mc-qchips{margin-bottom:8px}
     .macro-cb-path-title{font-size:15px;font-weight:800;color:#222;margin-bottom:10px}
+    .macro-cb-us-summary{margin-bottom:10px;padding:10px 12px;border:1px solid #e3e6eb;border-radius:10px;background:#f8fafc}
+    .macro-cb-us-summary-title{font-size:14px;font-weight:800;color:#a75042;margin-bottom:6px}
+    .macro-cb-us-summary-text{font-size:12px;line-height:1.7;color:#2b2f3a}
     .macro-cb-path-filter,.macro-cb-dot-filter{display:flex;align-items:center;justify-content:flex-end;margin-bottom:8px;font-size:12px;color:#8b93a1}
     .macro-cb-dot-filter{margin-top:-2px;margin-bottom:10px}
     .macro-cb-date-dd{position:relative;margin-left:6px}
@@ -6378,10 +6381,10 @@ body.chat-open{overflow:hidden}
                     · ~~点击"AI解读" → 打开躺客AI对话页（新对话）→ 发送预设问题。"本周"和"未来一月"的"AI解读"预设问题（含事件名、预测值、前值；当没有预测值时，则不含）。"历史"的"AI解读"预设问题（含事件名、前值、公布值）。~~
                     · ~~AI 回复上下文 = 该事件历史数据 + 相关宏观背景。~~
 
-                    三、利息观察
+                    三、利率观察
                     1. 定位与范围
                     · 聚焦中国、美国两大央行的政策利率，界面顶部展示中国 / 美国 两张央行卡片，点击切换当前央行，默认选中美国。
-                    · 利息观察为单层界面：顶部央行卡片 + 当前央行详情内容（美国：市场隐含利率路径、SEP 点阵图；中国：货币政策委员会例会）+ AI 提问区（固定悬浮于底部导航栏上方）。
+                    · 利率观察为单层界面：顶部央行卡片 + 当前央行详情内容（美国：市场隐含利率路径、SEP 点阵图；中国：货币政策委员会例会）+ AI 提问区（固定悬浮于底部导航栏上方）。
 
                     2. 央行卡片内容
                     · 每张卡片包含：国家名（中国/美国）、现行利率、最近一次利率变动（单位为bp，下调为负，上调为正）、最近一次利率变动日期（当年显示 MM-DD，历史年份显示 YY-MM-DD）、下次会议日期（当年显示 MM-DD，将来年份显示 YY-MM-DD）。
@@ -6397,8 +6400,19 @@ body.chat-open{overflow:hidden}
                       - 美联储 SEP 点阵图：提供"官员预测时间"选择，可查看当下至前 10 年范围内的 SEP 版本，默认最新一期。
                       - 中国展示"货币政策委员会例会"模块：展示最新一次会议标题、历史各期（近 10 年）会议时间及较上期变化率；点击最新一期"详情 ›"查看最新一期会议内容，较上期新增/修改内容以红色标注、删除内容以红色删除线表示；历史各期仅展示时间与变化率、"详情"入口，默认展示 10 期、其余点击"展开全部"查看、可"收起"。
                       - "较上期变化率"计算口径：较上期变化率 = (新增字符数 + 删除/改动字符数) ÷ 上期通稿总字符数 × 100%；"新增/删除/改动"以本期与上期例会通稿的逐字符文本 diff 为准，历史各期同口径计算。
-                    · 例会内容页返回 → 回到利息观察界面，保持原央行选中状态。
+                    · 例会内容页返回 → 回到利率观察界面，保持原央行选中状态。
                     · **AI 解读：输入框预填问题随中国/美国切换更换，用户可直接修改；点击"提问"按钮 → 打开躺客AI对话页（新对话）→ 发送输入框当前内容。**
+
+                    4. 美联储利率预期解读（位于"市场隐含利率路径"上方）
+                    · 展示总结语句：市场认为，{下次会议日期}最可能{加息X bp／降息X bp／维持利率不变}，概率为{XX.XX}%（较上周{上升Y个百分点／下降Y个百分点／持平}）。到{最远会议日期}，最可能的利率水平{比现在高A bp／比现在低A bp／与现在持平}，这一预期较上周{上升Y个百分点／下降Y个百分点／持平}。
+                    **【{下次会议日期}】为：会议时间中最近将要开始的一个日期。**
+                    **【最可能{加息X bp／降息X bp／维持利率不变}】取下次会议时间中最高概率对应的利率区间的最大值，和最新公布的利率值作比较。**
+                    **【概率为{XX.XX}%】：取下次会议对应日期最高概率值。**
+                    **【较上周{上升Y个百分点／下降Y个百分点／持平}】：通过下次会议时间对应的最高概率与向前推第7个自然日对同一"利率区间"给出的概率作比较。**
+                    **【最远会议日期】取会议时间中最远预测日期。**
+                    **【最可能的利率水平{比现在高A bp／比现在低A bp／与现在持平}】取最远会议时间中最高概率对应的利率区间的最大值，和最新公布的利率值作比较。**
+                    **【这一预期较上周{上升Y个百分点／下降Y个百分点／持平}】通过最远会议时间对应的最高概率与向前推第7个自然日对同一"利率区间"给出的概率作比较。**
+                    **注：上周取数时，如遇休市，则取此前最近一次有效收盘。若上周尚未覆盖同一"利率区间"，则较上周不做比较，较上周的文字直接写"上周暂无该场会议预期"。**
 
                     四、中美经济
                      1. 定位与范围
@@ -6492,7 +6506,7 @@ body.chat-open{overflow:hidden}
               <div class="macro-module-tabs" role="tablist" aria-label="宏观模块">
                 <button class="macro-module-tab active" type="button" data-macro-mod="0" onclick="switchMacroModule(0)">宏观视点</button>
                 <button class="macro-module-tab" type="button" data-macro-mod="1" onclick="switchMacroModule(1)">经济日历</button>
-                <button class="macro-module-tab" type="button" data-macro-mod="2" onclick="switchMacroModule(2)">利息观察</button>
+                <button class="macro-module-tab" type="button" data-macro-mod="2" onclick="switchMacroModule(2)">利率观察</button>
                 <button class="macro-module-tab" type="button" data-macro-mod="3" onclick="switchMacroModule(3)">中美经济</button>
                 <button class="macro-module-tab" type="button" data-macro-mod="4" onclick="switchMacroModule(4)">牛熊观察</button>
               </div>
@@ -11053,6 +11067,38 @@ function switchMacroCb(r){
   renderCbPolicy();
 }
 
+function cbUsSummaryHTML(rows){
+  const c=MACRO_CB.us;
+  const rate=parseFloat(c.rate);
+  const maxAt=function(p){ let mi=0; for(let i=1;i<p.length;i++){ if(p[i]>p[mi]) mi=i; } return mi; };
+  const colMax=function(i){ return parseFloat(c.cols[i].split('-')[1]); };
+  const next=rows[0], far=rows[rows.length-1];
+  const ni=maxAt(next.p), fi=maxAt(far.p);
+  const nextMax=colMax(ni), farMax=colMax(fi);
+  const nextAct=function(d){ return d>0?('加息'+Math.round(d*100)+'bp'):(d<0?('降息'+Math.round(-d*100)+'bp'):'维持利率不变'); };
+  const farAct=function(d){ return d>0?('比现在高'+Math.round(d*100)+'bp'):(d<0?('比现在低'+Math.round(-d*100)+'bp'):'与现在持平'); };
+  const nextTxt=nextAct(nextMax-rate);
+  const farTxt=farAct(farMax-rate);
+  const wk=function(cur,prev){
+    if(prev===undefined||prev===null) return '上周暂无该场会议预期';
+    const d=cur-prev;
+    if(Math.abs(d)<0.05) return '持平';
+    return (d>0?'上升':'下降')+Math.abs(d).toFixed(1)+'个百分点';
+  };
+  const prevDate=cbPrevWeekDate(currentCbPathDate);
+  let prevRows=null;
+  if(prevDate && c.pathDates.indexOf(prevDate)>=0) prevRows=demoUsPathRows(prevDate);
+  const wkNext=wk(next.p[ni], prevRows?prevRows[0].p[ni]:undefined);
+  const wkFar=wk(far.p[fi], prevRows?prevRows[prevRows.length-1].p[fi]:undefined);
+  const wkPh=function(t){ return t==='上周暂无该场会议预期' ? '（'+t+'）' : '（较上周'+t+'）'; };
+  const txt='市场认为，'+cbDateText(next.d)+'最可能'+nextTxt+'，概率为'+next.p[ni].toFixed(2)+'%'+wkPh(wkNext)+'。到'+cbDateText(far.d)+'，最可能的利率水平'+farTxt+'，这一预期'+wkPh(wkFar)+'。';
+  return '<div class="macro-cb-us-summary"><div class="macro-cb-us-summary-title">美联储利率预期解读</div><div class="macro-cb-us-summary-text">'+txt+'</div></div>';
+}
+function cbPrevWeekDate(dd){
+  const m=parseInt(dd.slice(0,2),10)-1, d=parseInt(dd.slice(3),10);
+  const dt=new Date(parseInt(MACRO_CB_YEAR,10),m,d-7);
+  return String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+}
 function renderCbPath(){
   const box=document.getElementById('macroCbPath');
   const c=MACRO_CB[currentCb];
@@ -11060,7 +11106,8 @@ function renderCbPath(){
   if(currentCb!=='us'){ box.hidden=true; box.innerHTML=''; return; }
   box.hidden=false;
   const rows=demoUsPathRows(currentCbPathDate);
-  let h='<div class="macro-cb-path-title">'+c.pathTitle+'</div>';
+  let h=cbUsSummaryHTML(rows);
+  h+='<div class="macro-cb-path-title">'+c.pathTitle+'</div>';
   h+='<div class="macro-cb-path-filter"><span>公告日期</span>'
     +'<div class="macro-cb-date-dd" id="macroCbDateDd">'
     +'<button type="button" class="macro-cb-date-btn" onclick="toggleCbPathDateDd()"><span>'+currentCbPathDate+'</span><i></i></button>'
@@ -12649,7 +12696,7 @@ function bbPointTwo(){
 }
 renderMacroBb();
 
-/* ── 宏观主界面模块行切换轮播（宏观视点 / 经济日历 / 利息观察 / 中美经济 / 牛熊观察）──
+/* ── 宏观主界面模块行切换轮播（宏观视点 / 经济日历 / 利率观察 / 中美经济 / 牛熊观察）──
    五个模块并列、各占一个整体行，同屏仅展示当前模块；
    点击模块名称或左右滑动切换，轮播高度随当前模块内容自适应。 */
 let macroModIdx=0;
@@ -12662,7 +12709,7 @@ function macroModUpdateTabs(idx){
   updateCbAskDock();
 }
 
-function updateCbAskDock(){   // 利息观察/中美经济/牛熊观察 悬浮底栏：宏观页 + 对应模块激活 + 列表未被顶视图隐藏 时显示
+function updateCbAskDock(){   // 利率观察/中美经济/牛熊观察 悬浮底栏：宏观页 + 对应模块激活 + 列表未被顶视图隐藏 时显示
   const dock=document.getElementById('macroCbAskDock');
   const mcDock=document.getElementById('macroMcAskDock');
   const bbDock=document.getElementById('macroBbAskDock');
@@ -13986,8 +14033,8 @@ function demoReply(input){
     return '**新手选股核心思路**\n\n**基本面**：选行业龙头、营收增速>15%、PE合理、负债率<60%\n**技术面**：均线多头排列（MA5>MA10>MA20）、放量上涨为佳\n**习惯**：仓位分散，严格止损，先用躺客**模拟操盘**练手\n\n投资有风险，入市需谨慎。';
   if(t.includes('电池')||t.includes('板块')||t.includes('热门'))
     return '**电池龙头及热门板块**\n\n**电池龙头**：宁德时代(300750)、亿纬锂能(300014)、国轩高科(002074)\n\n**近期热门**：\n* **人工智能** — AI大模型国产替代，算力+应用活跃\n* **新能源车** — 出口超预期，比亚迪海外战略突破\n* **半导体** — 国产化政策持续加码\n\n以上仅供参考。';
-  if(t.includes('央行')||t.includes('利息')||t.includes('美联储')||t.includes('lpr'))
-    return '**利息观察 · AI解读（演示预设）**\n\n**结论判断**：美联储9月降息预期升温，市场已定价年内进一步宽松；中国央行保持定力，稳增长诉求下四季度仍有降息空间。\n\n**核心逻辑**：\n* 美国：通胀回落叠加就业降温，9月17日议息降息25bp至3.25%-3.50%的概率过半\n* 中国：1年期LPR维持3.00%，后续调整取决于经济修复与汇率约束\n* 中美利差变化将影响汇率与外资流向\n\n**关注要点**：\n* 下次议息/公布日是否兑现市场预期\n* 点阵图与市场隐含路径的偏离程度\n\n正式版将结合实时利率与路径概率生成完整解读。\n\n以上仅供参考，不构成投资建议。';
+  if(t.includes('央行')||t.includes('利率')||t.includes('美联储')||t.includes('lpr'))
+    return '**利率观察 · AI解读（演示预设）**\n\n**结论判断**：美联储9月降息预期升温，市场已定价年内进一步宽松；中国央行保持定力，稳增长诉求下四季度仍有降息空间。\n\n**核心逻辑**：\n* 美国：通胀回落叠加就业降温，9月17日议息降息25bp至3.25%-3.50%的概率过半\n* 中国：1年期LPR维持3.00%，后续调整取决于经济修复与汇率约束\n* 中美利差变化将影响汇率与外资流向\n\n**关注要点**：\n* 下次议息/公布日是否兑现市场预期\n* 点阵图与市场隐含路径的偏离程度\n\n正式版将结合实时利率与路径概率生成完整解读。\n\n以上仅供参考，不构成投资建议。';
   if(t.includes('解读中国经济')){
     return '**解读中国经济 · AI解读（演示预设）**\n\n**口径说明**：以下基于中国统计制度下的核心指标（实际GDP当季同比、制造业PMI、CPI、M2、货物出口等），不与其他国家同指标直接比较绝对值。\n\n**当前状态**：实际GDP当季同比5.3%但环比走弱、零售偏强，需求信号分化；制造业PMI 50.3重回扩张线上方；全国城镇调查失业率5.3%平稳；CPI 0.7%温和；M2 9.0%平稳；货物出口当月同比7.4%加快。\n\n**方向判断**：生产与外需偏强，内生增长动能待巩固，整体呈"弱复苏、待扩散"格局。\n\n**下一观察点**：\n* GDP当季同比与季调环比能否同步企稳\n* PMI新订单与PPI价格的传导\n* 社融与政府债券融资节奏\n\n正式版将结合实时数据生成完整解读。\n\n以上仅供参考，不构成投资建议。';
   }
