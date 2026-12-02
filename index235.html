@@ -1837,12 +1837,30 @@
     }
 
     .algo-diagnosis-dialog {
+      position: relative;
       width: 100%;
       max-width: 286px;
-      overflow: hidden;
+      max-height: 100%;
+      overflow-y: auto;
       border-radius: 14px;
       background: #fff;
       box-shadow: 0 18px 44px rgba(15,23,42,.24);
+    }
+
+    .algo-diagnosis-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      z-index: 1;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #9aa1ab;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
     }
 
     .algo-diagnosis-body {
@@ -1864,20 +1882,33 @@
       line-height: 1.62;
     }
 
-    .algo-diagnosis-link {
-      margin: 14px 0 12px;
-      color: #35aee2;
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.3;
-    }
-
     .algo-pe-box {
       margin: 10px 0 12px;
       padding: 10px 12px;
       border-radius: 9px;
       background: #f7f8fa;
       border: 1px solid #edf0f4;
+    }
+
+    .algo-price-box {
+      margin: 14px 0 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #f7f8fa;
+      border: 1px solid #edf0f4;
+    }
+
+    .algo-price-title {
+      margin-bottom: 7px;
+      color: #3b414b;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .algo-price-row {
+      color: #6b7280;
+      font-size: 13px;
+      line-height: 1.6;
     }
 
     .algo-pe-title {
@@ -6981,24 +7012,31 @@ body.chat-open{overflow:hidden}
 
 <div class="algo-diagnosis-mask" id="algoDiagnosisDialog" role="dialog" aria-modal="true" aria-labelledby="algoDiagnosisTitle" onclick="closeAlgoDiagnosisDialog(event)">
   <div class="algo-diagnosis-dialog" onclick="event.stopPropagation()">
+    <button class="algo-diagnosis-close" type="button" aria-label="关闭" onclick="closeAlgoDiagnosisDialog()">&times;</button>
     <div class="algo-diagnosis-body">
       <div class="algo-diagnosis-title" id="algoDiagnosisTitle">温馨提示</div>
-      <p class="algo-diagnosis-text">星源材质(300568)因预期业绩波动太大，暂不完全适合“算法诊股”。</p>
-      <div class="algo-diagnosis-link">可点击展望牛市峰值&gt;&gt;</div>
+      <p class="algo-diagnosis-text">股票名称（股票代码）因预期业绩波动太大，暂不完全适合“算法诊股”。</p>
+      <div class="algo-price-box" aria-label="计算预期基准股价">
+        <div class="algo-price-title">计算预期基准股价</div>
+        <div class="algo-price-row">按当前股价xx.xx元买入</div>
+        <div class="algo-price-row">2026年末基准股价上涨xx.xx%，为xx.xx元</div>
+        <div class="algo-price-row">2027年末基准股价上涨xx.xx%，为xx.xx元</div>
+        <div class="algo-price-row">2028年末基准股价上涨xx.xx%，为xx.xx元</div>
+      </div>
       <div class="algo-pe-box" aria-label="预测市盈率">
         <div class="algo-pe-title">预测市盈率</div>
-        <div class="algo-pe-row"><span>2026年</span><strong>41.47倍</strong></div>
-        <div class="algo-pe-row"><span>2027年</span><strong>33.14倍</strong></div>
-        <div class="algo-pe-row"><span>2028年</span><strong>28.21倍</strong></div>
+        <div class="algo-pe-row"><span>2026年</span><strong>xx.xx倍</strong></div>
+        <div class="algo-pe-row"><span>2027年</span><strong>xx.xx倍</strong></div>
+        <div class="algo-pe-row"><span>2028年</span><strong>xx.xx倍</strong></div>
       </div>
       <div class="algo-g-card" aria-label="G值说明">
         <div class="algo-g-copy">
           <p>G值为未来三年预期盈利增长率。根据机构一致性预期盈利增长率：</p>
-          <div class="algo-g-line">G1:2026年预期盈利增长率<strong>1756.04%</strong>;</div>
-          <div class="algo-g-line">G2:2027年预期盈利增长率<strong>64.59%</strong>;</div>
-          <div class="algo-g-line">G3:2028年预期盈利增长率<strong>23.04%</strong>;</div>
-          <div class="algo-g-line">计算得G值为<strong>234.98%</strong>。</div>
-          <div class="algo-g-line">波动校正值G’值为<strong>110.07%</strong>。</div>
+          <div class="algo-g-line">G1:2026年预期盈利增长率<strong>xx.xx%</strong>;</div>
+          <div class="algo-g-line">G2:2027年预期盈利增长率<strong>xx.xx%</strong>;</div>
+          <div class="algo-g-line">G3:2028年预期盈利增长率<strong>xx.xx%</strong>;</div>
+          <div class="algo-g-line">计算得G值为<strong>xx.xx%</strong>。</div>
+          <div class="algo-g-line">波动校正值G’值为<strong>xx.xx%</strong>。</div>
         </div>
       </div>
     </div>
