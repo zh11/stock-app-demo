@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>六只股票产业链与竞争格局分析 · 周报（更新 2026-11-27）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#f5f6f8; color:#222; line-height:1.7; }
+  .wrap { max-width:1080px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { font-size:26px; margin-bottom:6px; }
+  .sub { color:#777; font-size:13px; margin-bottom:20px; }
+  .tl { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+  @media (max-width:760px){ .tl{grid-template-columns:1fr;} }
+  .tlcard { background:#fff; border:1px solid #e6e8ec; border-radius:10px; padding:14px 16px; }
+  .tlcard .nm { font-weight:700; font-size:15px; }
+  .tlcard .code { color:#8a8f99; font-size:12px; margin-left:6px; }
+  .tlcard .ess { font-size:13px; margin-top:6px; color:#444; }
+  .tag { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; margin-top:8px; margin-right:4px; }
+  .t-up { background:#fdecec; color:#c0392b; }
+  .t-mid { background:#eef4fd; color:#2563a8; }
+  .t-down { background:#e8f7ee; color:#1e7e46; }
+  h2 { font-size:20px; margin:30px 0 12px; padding-left:10px; border-left:4px solid #2c5fa8; }
+  table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+  th { background:#f0f3f7; text-align:left; padding:9px 10px; border-bottom:2px solid #dfe3ea; white-space:nowrap; }
+  td { padding:8px 10px; border-bottom:1px solid #eef0f3; vertical-align:top; }
+  tr:hover td { background:#fafbfd; }
+  .red { color:#c0392b; font-weight:600; }
+  .green { color:#1e7e46; font-weight:600; }
+  .charts { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:760px){ .charts{grid-template-columns:1fr;} }
+  .chartbox { background:#fff; border:1px solid #e6e8ec; border-radius:10px; padding:12px; }
+  .chartbox h3 { font-size:14px; color:#555; margin-bottom:4px; }
+  .stock { background:#fff; border:1px solid #e6e8ec; border-radius:10px; padding:18px 20px; margin-bottom:18px; }
+  .stock h3 { font-size:18px; margin-bottom:2px; }
+  .stock .meta { font-size:12px; color:#888; margin-bottom:10px; }
+  .chain { background:#f7f9fc; border:1px dashed #cdd6e2; border-radius:8px; padding:12px 14px; margin:10px 0; font-size:13px; }
+  .chain b { color:#2c5fa8; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px; }
+  @media (max-width:760px){ .cols{grid-template-columns:1fr;} }
+  .col { font-size:13px; }
+  .col h4 { font-size:14px; margin-bottom:6px; }
+  .col.good h4 { color:#1e7e46; }
+  .col.bad h4 { color:#c0392b; }
+  .col ul { padding-left:18px; }
+  .col li { margin-bottom:5px; }
+  .price-line { font-size:13px; background:#fbfbf6; border-left:3px solid #d9b44a; padding:8px 12px; margin-top:12px; border-radius:0 6px 6px 0; }
+  .src { font-size:11px; color:#999; margin-top:6px; }
+  .note { background:#fff; border:1px solid #e6e8ec; border-radius:10px; padding:14px 18px; font-size:12.5px; color:#555; margin-top:20px; }
+  .disc { margin-top:24px; font-size:12px; color:#777; background:#f0f3f7; border-radius:8px; padding:14px 16px; }
+  .wk { background:#fff; border:1px solid #e6e8ec; border-left:4px solid #2c5fa8; border-radius:10px; padding:14px 18px; margin-bottom:22px; font-size:13px; line-height:1.8; }
+  .wk .hd { font-weight:700; font-size:14px; margin-bottom:6px; color:#2c5fa8; }
+  .wk .hd span { color:#8a8f99; font-weight:400; font-size:12px; margin-left:6px; }
+  .wk ul { padding-left:18px; margin:0; }
+  .wk li { margin-bottom:4px; }
+  .wk .up { color:#c0392b; font-weight:600; } .wk .dn { color:#1e7e46; font-weight:600; }
+  .wk .wk-note { font-size:11px; color:#999; margin-top:8px; padding-top:8px; border-top:1px dashed #eef0f3; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>六只股票：产业链位置 · 竞争优劣势 · 当前价分析</h1>
+<div class="sub"><!--AUTO:SUB-->数据基准：2026-11-27 收盘（每周五收盘后自动更新）；财务数据为 2026 年中报（各公司公告披露口径）。仅供研究参考。<!--/AUTO:SUB--></div>
+
+<div class="wk"><!--AUTO:WEEK_BRIEF--><div class="hd">本周速览 <span>数据截至 2026-11-27 收盘（每周五自动更新）</span></div>
+<ul><li>本周涨跌：<b>西部材料</b> <span class="red">+9.29%</span> 领涨，<b>天齐锂业</b> <span class="red">+2.38%</span> 领跌；6 只中 <b>6</b> 涨 <b>0</b> 跌，中位数 <span class="red">+4.87%</span>。</li><li>关键位：<b>4 只</b>跌破止损（福达合金、天齐锂业、西部材料、东睦股份） ｜ <b>1 只</b>处于买入区间（中科曙光） ｜ <b>1 只</b>高于买入区间、等待回调（特变电工）。</li><li>估值：PE(TTM) 中位数 <b>26.6 倍</b>，最高 西部材料 159.7 倍，最低 天齐锂业 9.5 倍。</li><li>提示：止损/买入区间仍为 2026-09-23 设定，现价已明显偏离，建议按当前结构复核阈值（可直接告诉我调整）。</li></ul>
+<div class="wk-note">本周报的行情、估值、52周区间与关键位状态由定时任务自动刷新；产业链、竞争格局、优劣势与财务对比为研究底稿，财报披露后手工修订。</div><!--/AUTO:WEEK_BRIEF--></div>
+
+<h2>一、一句话结论（TL;DR）</h2>
+<div class="tl">
+  <div class="tlcard"><span class="nm">福达合金</span><span class="code">603045.SH</span>
+    <div class="ess">中游电接触材料全球龙头（银加工量全球第一），吃"银价上涨 + AI数据中心/新能源车/储能"三重红利；但利润含库存增值水分，现金流-6.6亿、负债率68%是软肋。</div>
+    <span class="tag t-up">高弹性·周期+成长共振</span><span class="tag t-down">现金流弱·高管减持</span>
+  </div>
+  <div class="tlcard"><span class="nm">天齐锂业</span><span class="code">002466.SZ</span>
+    <div class="ess">锂产业链最上游资源型龙头，格林布什+SQM双核、自给率≈100%，成本曲线最左端，锂价上行期利润弹性全行业最强；业务99%纯锂、无下游对冲，是"高弹性周期期权"。</div>
+    <span class="tag t-up">成本壁垒最硬</span><span class="tag t-down">单一业务·奎纳纳亏损</span>
+  </div>
+  <div class="tlcard"><span class="nm">西部材料</span><span class="code">002149.SZ</span>
+    <div class="ess">稀有金属深加工"国家队"：核电控制棒国内唯一、航天C103铌合金全球仅3家量产；但主业钛材是价格接受者、中报利润下滑，187倍PE(TTM)已透支大量题材预期。</div>
+    <span class="tag t-mid">题材稀缺·兑现待验证</span><span class="tag t-down">高估值·现金流恶化</span>
+  </div>
+  <div class="tlcard"><span class="nm">东睦股份</span><span class="code">600114.SH</span>
+    <div class="ess">国内唯一P&S+SMC+MIM三大粉末冶金平台全覆盖，折叠屏铰链收入+219%、AI芯片电感放量；传统汽车零件拖累、利润受股份支付/汇兑一次性侵蚀，剔除后基本持平。</div>
+    <span class="tag t-up">平台稀缺·新科技占比35%</span><span class="tag t-down">传统业务承压</span>
+  </div>
+  <div class="tlcard"><span class="nm">特变电工</span><span class="code">600089.SH</span>
+    <div class="ess">"资源+装备+工程"纵向一体化：变压器全球第一、特高压领先，海外订单高增且毛利更高；最大拖累是多晶硅全行业亏损，PB仅1.29倍、股息率近2%，属低估值防守+出海进攻组合。</div>
+    <span class="tag t-up">低估值·海外大单</span><span class="tag t-down">硅料拖累·FCFF为负</span>
+  </div>
+  <div class="tlcard"><span class="nm">中科曙光</span><span class="code">603019.SH</span>
+    <div class="ess">国产算力"总装层"：海光芯片+曙光整机+液冷市占率超50%全栈闭环，全国产十万卡集群落地；但规模仅为浪潮1/11，超节点份额落后华为，利润近半靠海光投资收益。</div>
+    <span class="tag t-up">全栈闭环·液冷第一</span><span class="tag t-down">依赖海光·现金流为负</span>
+  </div>
+</div>
+
+<h2><!--AUTO:H2Q-->二、行情与估值快照（2026-11-27 收盘）<!--/AUTO:H2Q--></h2>
+<!--AUTO:QUOTE_TABLE--><table>
+  <thead><tr><th>公司</th><th>代码</th><th>现价(元)</th><th>最新日涨跌</th><th>本周涨跌</th><th>总市值(亿元)</th><th>PE(TTM)</th><th>年初至今</th><th>52周区间(元)</th></tr></thead>
+  <tbody>
+    <tr><td>福达合金</td><td>603045.SH</td><td>28.27</td><td class="red">+10.00%</td><td class="red">+5.68%</td><td>38.3</td><td>10.5</td><td class="red">+44.97%</td><td>18.37–93.12</td></tr>
+    <tr><td>天齐锂业</td><td>002466.SZ</td><td>32.63</td><td class="red">+6.36%</td><td class="red">+2.38%</td><td>559.0</td><td>9.5</td><td class="green">-41.08%</td><td>30.52–81.71</td></tr>
+    <tr><td>西部材料</td><td>002149.SZ</td><td>29.29</td><td class="red">+7.76%</td><td class="red">+9.29%</td><td>143.0</td><td>159.7</td><td class="green">-35.50%</td><td>16.06–75.34</td></tr>
+    <tr><td>东睦股份</td><td>600114.SH</td><td>17.27</td><td class="red">+10.00%</td><td class="red">+6.21%</td><td>118.9</td><td>29.8</td><td class="green">-42.72%</td><td>15.70–43.75</td></tr>
+    <tr><td>特变电工</td><td>600089.SH</td><td>18.64</td><td class="red">+2.81%</td><td class="red">+2.98%</td><td>935.8</td><td>23.3</td><td class="green">-14.73%</td><td>17.07–32.42</td></tr>
+    <tr><td>中科曙光</td><td>603019.SH</td><td>76.05</td><td class="red">+9.99%</td><td class="red">+4.05%</td><td>1112.1</td><td>37.9</td><td class="green">-10.73%</td><td>66.99–107.50</td></tr>
+  </tbody>
+</table><!--/AUTO:QUOTE_TABLE-->
+<div class="src"><!--AUTO:QUOTE_SRC-->来源：westock 日线收盘（2026-11-27），PE 为 TTM 口径；52周区间、年初至今与本周涨跌均由日线收盘序列计算；PB 需按财报净资产计算，本表不再列示；精确值以交易所披露为准。<!--/AUTO:QUOTE_SRC--></div>
+
+<div class="charts" style="margin-top:16px;">
+  <div class="chartbox"><h3>PE(TTM) 对比（倍，约值）</h3><div id="chart1" style="width:100%;height:320px;"></div></div>
+  <div class="chartbox"><h3>年初至今 vs 本周涨跌幅（%，红涨绿跌）</h3><div id="chart2" style="width:100%;height:320px;"></div></div>
+</div>
+
+<h2>三、逐只拆解：产业链位置 · 优劣势 · 当前价</h2>
+
+<div class="stock">
+  <h3>1. 福达合金（603045.SH）</h3>
+  <div class="meta">电接触材料（"低压电器之心脏"）· 申万：有色金属-金属新材料</div>
+  <div class="chain"><b>上游</b>：白银为第一大原材料（占采购约89%），自建 800 吨/年银回收闭环对冲银价 → <b>中游（本公司）</b>：触头材料/复层触头/触头元件，按银加工量出货全球第一、国内销售额第一 → <b>下游</b>：正泰（第一大客户，占比约24–28%）、施耐德、ABB、西门子、宏发；间接供应微软/Meta/华为数据中心，导入阳光电源、头部车企；2026H1 数据中心收入+432%、汽车+273.5%、储能+154.9%。</div>
+  <div class="cols">
+    <div class="col good"><h4>优势</h4><ul>
+      <li>全球龙头规模效应 + 1–3年客户认证壁垒，全球头部电气客户基本全覆盖</li>
+      <li>白银"采购-加工-回收"全闭环，抗银价周期能力优于纯加工同行</li>
+      <li>2026H1 营收43.99亿(+96.4%)、扣非净利3.04亿(+2891%)，海外+高端收入+99%（毛利约21%高于国内）</li>
+      <li>加工费上涨30–50%，高端产品占比提升带动盈利中枢上移</li>
+    </ul></div>
+    <div class="col bad"><h4>劣势 / 风险</h4><ul>
+      <li>利润高增中含白银库存增值，Q2银价回调即致毛利率16.4%→13.2%、计提约5700万存货跌价</li>
+      <li>经营现金流-6.61亿、存货18.05亿、资产负债率68%、速动比率0.98，财务弹性紧</li>
+      <li>前五大客户占比超60%；高端纳米复合材料仍落后日本田中</li>
+      <li>实控人年内三次减持；股价自6月高点95元已回撤约47%，波动极大</li>
+    </ul></div>
+  </div>
+  <div class="price-line" data-code="603045"><!--AUTO:PRICE:603045--><b>当前价：</b>28.27元（2026-11-27 收盘），市值 38.3亿，PE(TTM) 10.5，52周区间 18.37–93.12元（现价分位 13%，接近52周低位）。本周 +5.68%，年初至今 +44.97%。核心变量是银价走向与数据中心/高压直流放量节奏。<!--/AUTO:PRICE:603045--></div>
+</div>
+
+<div class="stock">
+  <h3>2. 天齐锂业（002466.SZ / 09696.HK）</h3>
+  <div class="meta">锂资源-锂盐一体化 · 申万：有色金属-能源金属-锂</div>
+  <div class="chain"><b>上游（核心）</b>：控股格林布什锂辉石矿（全球产量最大、成本最低硬岩锂矿，精矿现金成本约246美元/吨）+ 参股SQM 21.9%（阿塔卡马盐湖）→ <b>中游</b>：全球6大基地、锂盐产能12.26万吨/年，精矿自给率≈100% → <b>下游</b>：宁德时代、比亚迪、LG、特斯拉等电池/正极厂；前五大客户占比约67%，其中雅保（Albemarle）一家约占39%。</div>
+  <div class="cols">
+    <div class="col good"><h4>优势</h4><ul>
+      <li>全球成本曲线最左端：矿端毛利率74%+，外购矿同行普遍12–15万元/吨成本深亏，公司反而受益</li>
+      <li>2026H1 营收122.4亿(+153%)、归母42.4亿(+4925%)，锂价上行期利润弹性全行业最强</li>
+      <li>资产负债率仅28.5%（行业最低档），较2020年"蛇吞象"高杠杆时期大幅修复</li>
+      <li>格林布什三期爬坡至214万吨精矿；碳酸锂期货交割厂库资质；硫化锂中试卡位固态电池</li>
+    </ul></div>
+    <div class="col bad"><h4>劣势 / 风险</h4><ul>
+      <li>锂矿+锂盐占营收99.8%、无下游对冲：2024年曾巨亏87亿，下行期回撤最剧烈</li>
+      <li>SQM权益2031年后阿塔卡马控制权存不确定性；澳洲奎纳纳氢氧化锂厂持续亏损</li>
+      <li>客户集中度高（前五大约67%）且利润被雅保"二传手"截留；研发费率仅0.46%，远低于赣锋</li>
+      <li>钠电池逼近平价压制远期锂价天花板；业绩暴增但股价自5月高点回撤逾四成，市场对远期锂价悲观</li>
+    </ul></div>
+  </div>
+  <div class="price-line" data-code="002466"><!--AUTO:PRICE:002466--><b>当前价：</b>32.63元（2026-11-27 收盘），市值 559.0亿，PE(TTM) 9.5，52周区间 30.52–81.71元（现价分位 4%，接近52周低位）。本周 +2.38%，年初至今 -41.08%。定价高度依赖碳酸锂价格中枢（13–20万元/吨）的兑现，属典型的“周期期权”。<!--/AUTO:PRICE:002466--></div>
+</div>
+
+<div class="stock">
+  <h3>3. 西部材料（002149.SZ）</h3>
+  <div class="meta">稀有金属深加工平台（西北有色院孵化）· 申万：有色金属-小金属</div>
+  <div class="chain"><b>上游</b>：海绵钛（2026年0级价格4.3–4.5万元/吨持续走低）、铌钽矿、贵金属 → <b>中游（本公司）</b>：钛加工材（占56.8%）、层状复合材料（核电用市占近100%）、核级银合金控制棒（国内唯一）、航天C103铌合金（全球仅3家量产）→ <b>下游</b>：航空航天（星网3亿卫星材料订单）、核电（在手订单约3.6亿）、军工、化工装备；据公开市场资料为SpaceX中国区铌合金核心供应商（公司未单独披露金额，需核实）。</div>
+  <div class="cols">
+    <div class="col good"><h4>优势</h4><ul>
+      <li>多环节"国内唯一/第一"：核电控制棒唯一合格供应商、核电复合材料市占近100%、铌合金国内唯一量产</li>
+      <li>航天铌合金毛利率约45%（vs 公司整体17.6%），3亿卫星订单+军工航天在手订单9.7亿(+126%)</li>
+      <li>铌合金产能2026年扩80%（50→90吨），订单排至2027Q3；钛材二期投产后达1.2万吨</li>
+      <li>参股泰金新能上市带来一次性净资产重估（+33亿），资产负债率降至42%</li>
+    </ul></div>
+    <div class="col bad"><h4>劣势 / 风险</h4><ul>
+      <li>主业钛材民品占比高、毛利率仅14.7%，在钛材三巨头中最低，是"价格接受者"</li>
+      <li>2026H1 营收-11.4%、归母-26.8%、扣非-39.5%；经营现金流-1.95亿（同比恶化578%）</li>
+      <li>高毛利航天/核电新业务体量不足总盘一成，暂无法对冲钛材周期</li>
+      <li>PE(TTM)约188倍显著高于宝钛(36倍)/西部超导(57倍)；控股股东减持、牛散章建平"快进快出"加剧波动</li>
+    </ul></div>
+  </div>
+  <div class="price-line" data-code="002149"><!--AUTO:PRICE:002149--><b>当前价：</b>29.29元（2026-11-27 收盘），市值 143.0亿，PE(TTM) 159.7，52周区间 16.06–75.34元（现价分位 22%，处于52周区间中段）。本周 +9.29%，年初至今 -35.50%。估值消化依赖航天/核电高毛利订单从题材转为常态化放量——这是投资逻辑成立与否的唯一关键。<!--/AUTO:PRICE:002149--></div>
+</div>
+
+<div class="stock">
+  <h3>4. 东睦股份（600114.SH）</h3>
+  <div class="meta">粉末冶金三大平台（P&S/SMC/MIM）· 申万：机械设备-通用设备</div>
+  <div class="chain"><b>上游</b>：铁基/铜基金属粉末、软磁粉（部分进口自日本JFE；已收购德清鑫晨向上游延伸）→ <b>中游（本公司）</b>：P&S粉末压制（国内份额约20–28%，第一）、SMC软磁复合材料（国内双寡头之一，产能7万吨/年）、MIM金属注射成形（全球第三，子公司上海富驰持股已提至99%）→ <b>下游</b>：汽车零件（占P&S约76%，特斯拉/比亚迪/大众/丰田一级供应）、华为折叠屏铰链（折叠组件收入+219%）、AI芯片电感/服务器电源（占SMC约27%）、人形机器人（轴向磁通电机标准制定者，收入尚约千万级）。</div>
+  <div class="cols">
+    <div class="col good"><h4>优势</h4><ul>
+      <li>国内唯一三大工艺平台全覆盖，"结构件+精密件+电磁功能件"一站式，机器人关节场景价值被放大</li>
+      <li>新科技业务收入10.79亿、占主营35.3%；折叠屏铰链收入+219%，AI算力软磁+26%</li>
+      <li>上海富驰并表（99%）增厚归母，其H1净利1.85亿已完成全年业绩承诺83.6%</li>
+      <li>经营现金流7.09亿(+43.7%)，六家中现金流质量最好；剔除股份支付/汇兑/减值后净利基本持平略增</li>
+    </ul></div>
+    <div class="col bad"><h4>劣势 / 风险</h4><ul>
+      <li>P&S传统业务-5.8%（汽车+家电双降），短期难见拐点，拖累营收增速回落至5.1%</li>
+      <li>2026-2027年每年约1.5亿股份支付摊销 + 商誉5.76亿减值风险 + 汇兑波动</li>
+      <li>MIM增速由29%降至8.3%，折叠屏高度依赖单一大客户机型排产</li>
+      <li>机器人收入仅约1000万，从千万到亿元需验证；Q2毛利率22.1%环比-4.5pct</li>
+    </ul></div>
+  </div>
+  <div class="price-line" data-code="600114"><!--AUTO:PRICE:600114--><b>当前价：</b>17.27元（2026-11-27 收盘），市值 118.9亿，PE(TTM) 29.8，52周区间 15.70–43.75元（现价分位 6%，接近52周低位）。本周 +6.21%，年初至今 -42.72%。催化看苹果折叠屏供应链验证、AI芯片电感放量与机器人订单落地。<!--/AUTO:PRICE:600114--></div>
+</div>
+
+<div class="stock">
+  <h3>5. 特变电工（600089.SH）</h3>
+  <div class="meta">输变电装备+能源+新材料一体化 · 申万：电力设备-电网设备-输变电设备</div>
+  <div class="chain"><b>上游</b>：新疆露天煤矿7400万吨/年（吨煤成本约165元）、自备电厂、多晶硅（新特能源）、高纯铝、黄金（2026H1收入+130%、毛利率57.6%）→ <b>中游（核心）</b>：变压器全球第一（2026H1产能4.95亿kVA、全球市占约12%）、特高压换流变份额约30–38%、±1100kV全国产化 → <b>下游</b>：国网/南网、沙特SEC框架大单（估算约164亿、7年执行）、国际成套在手超50亿美元排产至2027–28年；海外毛利率高国内5–10pct。</div>
+  <div class="cols">
+    <div class="col good"><h4>优势</h4><ul>
+      <li>变压器全球产能第一，国网输变电招标份额由5.2%(2021)升至7.0%(2025)，变压器单项份额22.9%</li>
+      <li>出海最强增长引擎：2026H1国际签约13.74亿美元(+49%)，沙特大单年均贡献不低于16.4亿</li>
+      <li>上游资源自给+自备电厂构成独有成本壁垒，多业务组合分散单一周期风险</li>
+      <li>PB仅1.29倍、股息率近2%，卖方SOTP目标价23.8–33.5元区间</li>
+    </ul></div>
+    <div class="col bad"><h4>劣势 / 风险</h4><ul>
+      <li>多晶硅是最大拖累：全行业现金成本3.1–3.5万/吨卖一吨亏一吨，新特成本处行业第二梯队不占优</li>
+      <li>2026H1归母约25.8亿（同比约-20%，按中报EPS 0.51元测算，需以正式财报核实），FCFF为-35亿、有息负债560亿</li>
+      <li>思源电气（2025年国网份额17.4%、海外+86%）、中国西电（特高压份额居首）竞争挤压</li>
+      <li>37家一级子公司体量大、板块多，估值长期被周期低位板块拖累，机构持仓比例极低（0.12%）</li>
+    </ul></div>
+  </div>
+  <div class="price-line" data-code="600089"><!--AUTO:PRICE:600089--><b>当前价：</b>18.64元（2026-11-27 收盘），市值 935.8亿，PE(TTM) 23.3，52周区间 17.07–32.42元（现价分位 10%，接近52周低位）。本周 +2.98%，年初至今 -14.73%。逻辑＝低估值防守（煤炭+黄金现金流）+出海进攻（特高压海外紧缺），最大变量是硅料出清节奏与海外订单确认。<!--/AUTO:PRICE:600089--></div>
+</div>
+
+<div class="stock">
+  <h3>6. 中科曙光（603019.SH）</h3>
+  <div class="meta">国产算力整机/系统集成/液冷 · 申万：计算机-计算机设备</div>
+  <div class="chain"><b>上游</b>：海光信息（CPU/DCU芯片，2025年采购81.5亿、占总采购42.3%；曙光为其第一大股东，持股27.96%，海光超一半收入来自曙光体系）+中芯国际制造 → <b>中游（本公司）</b>：服务器/AI超节点整机、ParaStor存储、scaleFabric高速互联；子公司曙光数创液冷市占率超50%连续五年第一 → <b>下游</b>：政府/科研/运营商/央企智算中心（前五大客户占营收82.6%）；全国产十万卡集群"曙光8000"2026年7月落地。</div>
+  <div class="cols">
+    <div class="col good"><h4>优势</h4><ul>
+      <li>"芯-端-云-算"全栈自主闭环，国内首个十万卡级全国产算力集群商用落地，稀缺性突出</li>
+      <li>液冷是最硬护城河：曙光数创市占率超50%、牵头液冷国标，C8000单机柜900kW/PUE 1.04</li>
+      <li>2026H1 营收74.66亿(+27.6%)、扣非净利+48.5%；企业客户收入+59%成为主引擎</li>
+      <li>持有海光27.96%（参考市值约1458亿）+中科星图15.73%，资产质量高</li>
+    </ul></div>
+    <div class="col bad"><h4>劣势 / 风险</h4><ul>
+      <li>规模仅为浪潮信息的1/11，IT设备占收入89%，通用AI服务器走量市场缺乏规模效应</li>
+      <li>超节点份额明显落后华为（调研口径华为约40% vs 曙光约5–8%）；海光DCU份额约20%低于昇腾48%</li>
+      <li>利润近半来自海光投资收益（H1投资收益4.53亿），关联依赖是双刃剑</li>
+      <li>经营现金流-1.87亿、存货+92%至67.9亿；2025年海光吸并案终止后转为"外部协同"，无实控人状态+原大股东减持需关注</li>
+    </ul></div>
+  </div>
+  <div class="price-line" data-code="603019"><!--AUTO:PRICE:603019--><b>当前价：</b>76.05元（2026-11-27 收盘），市值 1112.1亿，PE(TTM) 37.9，52周区间 66.99–107.50元（现价分位 22%，处于52周区间中段）。本周 +4.05%，年初至今 -10.73%。核心验证点是超节点放量与毛利率持续改善，估值已计入较多乐观预期。<!--/AUTO:PRICE:603019--></div>
+</div>
+
+<h2>四、2026H1 财务横向对比</h2>
+<table>
+  <thead><tr><th>公司</th><th>营收(亿元)</th><th>营收同比</th><th>归母净利(亿元)</th><th>净利同比</th><th>经营现金流(亿元)</th><th>核心矛盾</th></tr></thead>
+  <tbody>
+    <tr><td>福达合金 603045</td><td>43.99</td><td class="red">+96.4%</td><td>3.10</td><td class="red">+1146.6%</td><td class="green">-6.61</td><td>利润含银价库存增值，现金未落袋</td></tr>
+    <tr><td>天齐锂业 002466</td><td>122.42</td><td class="red">+153.3%</td><td>42.42</td><td class="red">+4925%</td><td class="green">+22.12</td><td>纯锂业务无对冲，弹性=波动</td></tr>
+    <tr><td>西部材料 002149</td><td>13.64</td><td class="green">-11.4%</td><td>0.45</td><td class="green">-26.8%</td><td class="green">-1.95</td><td>高估值 vs 弱业绩，题材待兑现</td></tr>
+    <tr><td>东睦股份 600114</td><td>30.79</td><td class="red">+5.1%</td><td>2.00</td><td class="green">-23.2%</td><td class="red">+7.09</td><td>新科技放量 vs 传统业务与一次性费用</td></tr>
+    <tr><td>特变电工 600089</td><td>565.55</td><td class="red">+17.0%</td><td>约25.8（估）</td><td class="green">约-20%</td><td class="red">+62.20</td><td>输变电/黄金向上 vs 硅料亏损</td></tr>
+    <tr><td>中科曙光 603019</td><td>74.66</td><td class="red">+27.6%</td><td>9.71</td><td class="red">+33.3%</td><td class="green">-1.87</td><td>高增长 vs 现金流与海光依赖</td></tr>
+  </tbody>
+</table>
+<div class="src">来源：各公司 2026 年半年度报告及公告（2026年8月下旬披露）。特变电工归母净利按中报EPS 0.51元×总股本估算，标注"估"，请以正式财报为准；天齐/福达/曙光现金流为净额，东睦/特变为正。</div>
+
+<h2>五、组合视角：六只股票的产业链拼图</h2>
+<div class="chain" style="font-size:13.5px;">
+这六只股票恰好拼成了一张"电动化+算力"的完整产业拼图：<b>天齐锂业</b>在最上游卖资源（锂），<b>福达合金</b>与<b>西部材料</b>在中游卖关键材料（银基触头 / 钛·铌合金），<b>东睦股份</b>在中游卖精密零组件（粉末冶金三大工艺），<b>特变电工</b>把电力从源头送到算力中心（变压器/特高压/煤矿），<b>中科曙光</b>在下游把芯片总装成算力集群。共同叙事是"AI算力+新型电力系统+新能源"资本开支周期，但所处环节的盈利模式截然不同：<b>资源端（天齐）赚价格弹性的钱、材料端（福达/西材/东睦）赚认证壁垒+加工费的钱、装备端（特变）赚订单周期+出海的钱、总装端（曙光）赚系统集成+液冷技术的钱</b>。若宏观资本开支走弱，链条自下而上传导——先杀整机订单，再杀材料加工费，最后杀资源价格。
+</div>
+
+<div class="note">
+<b>方法论与来源说明</b><br>
+· 行情数据：<!--AUTO:NOTE_QUOTE-->westock 日线收盘（2026-11-27），每周五收盘后由自动化任务更新；PE 为 TTM 口径，财务数据为 2026 年中报。<!--/AUTO:NOTE_QUOTE--><br>
+· 产业链、竞争格局、财务数据：各公司2025年报/2026年半年报及公告（一手来源），部分行业份额与订单数据来自卖方研报及公开媒体报道（非一手来源，需核实原文），涉及"SpaceX供货份额""苹果折叠屏供应链"等未由公司正式披露的信息均已标注"需核实/市场资料口径"。<br>
+· 估值口径：PE/PB 为 TTM 口径约值，不同数据源因中报折算口径存在差异，精确值以交易所披露为准。<br>
+· 特变电工中报归母净利为按EPS估算值，需以正式财报核实。
+</div>
+
+<div class="disc">
+<b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+</div>
+
+<script>
+/*AUTO:CHARTS_BEGIN*/var c1 = echarts.init(document.getElementById('chart1'));
+c1.setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 50, right: 20, bottom: 60 },
+  xAxis: { type: 'category', data: ["福达合金", "天齐锂业", "西部材料", "东睦股份", "特变电工", "中科曙光"], axisLabel: { rotate: 20, fontSize: 11 } },
+  yAxis: { type: 'value', name: 'PE(TTM)倍' },
+  series: [{
+    type: 'bar',
+    barWidth: '55%',
+    data: [{ value: 10.5, itemStyle: { color: "#1e7e46" } }, { value: 9.5, itemStyle: { color: "#1e7e46" } }, { value: 159.7, itemStyle: { color: "#d9822b" } }, { value: 29.8, itemStyle: { color: "#4a7ec5" } }, { value: 23.3, itemStyle: { color: "#1e7e46" } }, { value: 37.9, itemStyle: { color: "#4a7ec5" } }],
+    label: { show: true, position: 'top', fontSize: 11 }
+  }]
+});
+c1.setOption({
+  graphic: [{ type: 'text', right: 10, top: 5, style: { text: '绿色=低估值(≤25倍) 橙色=极高估值(>100倍)｜2026-11-27', fontSize: 11, fill: '#999' } }]
+});
+
+var c2 = echarts.init(document.getElementById('chart2'));
+c2.setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { top: 0, itemWidth: 10, itemHeight: 8, textStyle: { fontSize: 10 } },
+  grid: { left: 50, right: 20, bottom: 60, top: 32 },
+  xAxis: { type: 'category', data: ["福达合金", "天齐锂业", "西部材料", "东睦股份", "特变电工", "中科曙光"], axisLabel: { rotate: 20, fontSize: 11 } },
+  yAxis: { type: 'value', name: '%' },
+  series: [
+    {
+      name: '年初至今', type: 'bar', barWidth: '36%',
+      data: [{ value: 44.97, itemStyle: { color: "#c0392b" } }, { value: -41.08, itemStyle: { color: "#1e7e46" } }, { value: -35.50, itemStyle: { color: "#1e7e46" } }, { value: -42.72, itemStyle: { color: "#1e7e46" } }, { value: -14.73, itemStyle: { color: "#1e7e46" } }, { value: -10.73, itemStyle: { color: "#1e7e46" } }],
+      label: { show: true, position: 'top', fontSize: 10 }
+    },
+    {
+      name: '本周', type: 'bar', barWidth: '36%',
+      data: [{ value: 5.68, itemStyle: { color: "#c0392b" } }, { value: 2.38, itemStyle: { color: "#c0392b" } }, { value: 9.29, itemStyle: { color: "#c0392b" } }, { value: 6.21, itemStyle: { color: "#c0392b" } }, { value: 2.98, itemStyle: { color: "#c0392b" } }, { value: 4.05, itemStyle: { color: "#c0392b" } }],
+      label: { show: true, position: 'top', fontSize: 10 }
+    }
+  ]
+});/*AUTO:CHARTS_END*/
+</script>
+</body>
+</html>

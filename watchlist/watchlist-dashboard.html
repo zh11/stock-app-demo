@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自选股产业链追踪看板</title>
+<script src="dashboard-data.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#ffffff; --line:#e3e6ea; --text:#1c2733; --muted:#6b7684;
+    --up:#d9302c; --down:#0a8f4c; --accent:#1f5fd0;
+    --t-buy:#c62828; --t-hold:#b26a00; --t-base:#1565c0; --t-swing:#6a1b9a; --t-avoid:#455a64;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--text);padding:24px;max-width:1440px;margin:0 auto;}
+  header h1{font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  header .meta{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.7;}
+  .badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;color:#fff;font-weight:600;}
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 10px;}
+  .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  .seg button{border:0;background:transparent;padding:6px 12px;font-size:12px;color:var(--muted);cursor:pointer;font-family:inherit;}
+  .seg button.on{background:var(--accent);color:#fff;font-weight:600;}
+  .toolbar .hint{font-size:12px;color:var(--muted);line-height:1.6;}
+  .market-note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:6px 0 16px;font-size:14px;line-height:1.7;}
+  .chain{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;line-height:1.9;}
+  .chain .chip{padding:4px 10px;border-radius:12px;background:#f0f1f3;font-size:12px;}
+  .chain .arrow{color:#9aa5b1;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:16px;align-items:start;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:0 1px 3px rgba(16,24,40,.04);}
+  .card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .card-head .name{font-size:17px;font-weight:700;}
+  .card-head .code{color:var(--muted);font-size:13px;}
+  .card-head .role{font-size:11px;color:var(--muted);background:#f0f2f5;padding:3px 8px;border-radius:8px;}
+  .price-row{display:flex;align-items:baseline;gap:12px;margin:12px 0 4px;flex-wrap:wrap;}
+  .price{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;}
+  .pct{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;}
+  .pct.up{color:var(--up);} .pct.down{color:var(--down);}
+  .stats{display:flex;gap:14px;color:var(--muted);font-size:12px;margin-bottom:12px;flex-wrap:wrap;}
+  .stats b{color:var(--text);}
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;font-size:12px;margin-bottom:10px;}
+  .levels .lv{background:#f7f8fa;border-radius:6px;padding:6px 8px;}
+  .levels .lv span{color:var(--muted);display:block;font-size:11px;margin-bottom:2px;}
+  .levels .lv b{font-variant-numeric:tabular-nums;}
+  .signal{border-radius:6px;padding:8px 10px;font-size:13px;font-weight:600;margin-bottom:12px;line-height:1.6;}
+  .sig-buy{background:#fdecea;color:var(--t-buy);}
+  .sig-wait{background:#fff7e6;color:var(--t-hold);}
+  .sig-neutral{background:#eef2fb;color:var(--accent);}
+  .sig-danger{background:#e6f4ec;color:var(--down);}
+  .block{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;}
+  .block .cap{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;line-height:1.6;margin-bottom:6px;}
+  .block .cap b{color:var(--text);}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:var(--muted);margin-bottom:6px;}
+  .chart-legend i{display:inline-block;width:11px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle;}
+  .chart-wrap{position:relative;}
+  .chart-wrap svg{display:block;width:100%;height:auto;}
+  .tooltip{position:absolute;display:none;pointer-events:none;background:rgba(28,39,51,.95);color:#fff;font-size:11px;line-height:1.6;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-108%);z-index:9;box-shadow:0 4px 14px rgba(16,24,40,.22);}
+  .tooltip b{color:#fff;font-variant-numeric:tabular-nums;}
+  .mini-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:8px;margin-top:10px;}
+  .mini{background:#f9fafb;border:1px solid var(--line);border-radius:6px;padding:6px 8px;}
+  .mini .t{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--muted);line-height:1.5;}
+  .mini .t b{font-variant-numeric:tabular-nums;font-size:12px;}
+  .mini .r{font-size:10px;color:var(--muted);line-height:1.5;margin-top:3px;}
+  .chip-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:6px;font-size:11px;margin-top:8px;}
+  .chip-metrics .m{background:#f7f8fa;border-radius:6px;padding:6px 8px;min-width:0;}
+  .chip-metrics .m span{display:block;color:var(--muted);font-size:10px;margin-bottom:2px;line-height:1.5;}
+  .chip-metrics .m b{font-variant-numeric:tabular-nums;font-size:12px;font-weight:700;line-height:1.5;overflow-wrap:anywhere;}
+  .chip-note{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.7;}
+  .chain-flow{margin:10px 0 2px;}
+  .chain-flow .cap{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;line-height:1.6;margin-bottom:6px;}
+  .chain-flow .cap b{color:var(--text);}
+  .chain-flow svg{display:block;width:100%;height:auto;}
+  .pos-good{color:var(--up);} .pos-bad{color:var(--down);}
+  details{font-size:13px;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;}
+  details summary{cursor:pointer;color:var(--accent);font-size:12px;user-select:none;}
+  details .sec{margin-top:8px;}
+  details .sec h4{font-size:12px;color:var(--muted);margin-bottom:4px;}
+  details ul{padding-left:18px;line-height:1.8;}
+  footer{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.8;text-align:center;}
+  .tier-buy{background:var(--t-buy);} .tier-hold{background:var(--t-hold);}
+  .tier-base{background:var(--t-base);} .tier-swing{background:var(--t-swing);} .tier-avoid{background:var(--t-avoid);}
+  .tier-neutral{background:#7a8698;}
+  .err{background:#fdecea;color:#b3261e;padding:16px;border-radius:8px;margin:20px 0;font-size:14px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>📈 自选股产业链追踪看板 <span class="badge tier-base" id="stock-count">0 只</span></h1>
+  <div class="meta" id="meta-line">数据加载中…</div>
+</header>
+
+<div class="toolbar">
+  <div class="seg" id="range-seg"></div>
+  <div class="hint">图表展示 2025-04-01 起的日线序列；鼠标移到图上可查看当日价格与筹码成本带；网址加 <b>?expand=1</b> 可展开全部产业链图示。</div>
+</div>
+
+<div class="market-note" id="market-note"></div>
+
+<div class="chain" id="chain"></div>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+  数据来源：通达信实时行情快照 + 日线筹码指标族（SCR/ASR/CYW/CYC/SSRP/MCST），序列起点 2025-04-01，由定时任务每个交易日收盘后自动更新；产业链分析基于公开资料整理。<br>
+  免责声明：本看板仅为量化分析与信息追踪工具，不构成投资建议。市场有风险，投资需谨慎。
+</footer>
+
+<script>
+(function () {
+  var D = window.DASHBOARD_DATA;
+  var grid = document.getElementById('grid');
+  if (!D || !D.stocks) {
+    grid.innerHTML = '<div class="err">未找到数据文件 dashboard-data.js，请确认它与本页面在同一目录。</div>';
+    return;
+  }
+
+  var TIER_CLASS = { '逢低加仓': 'tier-buy', '逢低分批': 'tier-buy', '持有观察': 'tier-hold', '底仓配置': 'tier-base', '波段观察': 'tier-swing', '谨慎回避': 'tier-avoid' };
+  var TIER_DEFAULT = { '逢低加仓': '按计划逢低分批加仓', '逢低分批': '按计划逢低分批布局', '持有观察': '持有观察，不追高', '底仓配置': '底仓持有，越跌越买', '波段观察': '区间波段操作', '谨慎回避': '观望/回避，不参与' };
+
+  var RANGES = [
+    { key: '3m', label: '近3个月', days: 63 },
+    { key: '6m', label: '近6个月', days: 125 },
+    { key: '1y', label: '近1年', days: 250 },
+    { key: 'all', label: '全部（2025-04起）', days: 0 }
+  ];
+  var curRange = 'all';
+  var EXPAND_ALL = false;
+  var CHARTS = {};
+  // 支持 URL 参数直达区间视图（?range=3m）与展开全部产业链面板（?expand=1）
+  try {
+    var qs = (window.location && window.location.search) || '';
+    var qm = /(?:^|[?&])range=([a-z0-9]+)/i.exec(qs);
+    if (qm) {
+      var qk = qm[1].toLowerCase();
+      for (var qi = 0; qi < RANGES.length; qi++) if (RANGES[qi].key === qk) { curRange = qk; break; }
+    }
+    var em = /(?:^|[?&])expand=([01])/i.exec(qs);
+    if (em && em[1] === '1') EXPAND_ALL = true;
+  } catch (e) {}
+
+  function rangeDef() {
+    for (var i = 0; i < RANGES.length; i++) if (RANGES[i].key === curRange) return RANGES[i];
+    return RANGES[RANGES.length - 1];
+  }
+  function fmtPct(v) { return (v > 0 ? '+' : '') + Number(v).toFixed(2) + '%'; }
+  function f(v, d) { return (v == null || v === '' || isNaN(v)) ? '—' : Number(v).toFixed(d == null ? 2 : d); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function padTo(arr, n) {
+    var a = (arr || []).slice(0, n);
+    while (a.length < n) a.push(null);
+    return a;
+  }
+  function seriesOf(s) {
+    if (s.series && s.series.dates && s.series.dates.length) return s.series;
+    var h = s.history || [];
+    return {
+      dates: h.map(function (x) { return x.date; }),
+      close: h.map(function (x) { return x.price; }),
+      mcst: [], scr: [], asr: [], cyw: [], ssrp: []
+    };
+  }
+
+  // ---------- 信号 ----------
+  function signal(s) {
+    var p = s.snapshot.price, lv = s.levels || {};
+    if (lv.stop != null && p <= lv.stop) return { cls: 'sig-danger', text: '⚠ 已跌破止损位 ' + f(lv.stop) + '，按纪律离场' };
+    if (lv.target != null && p >= lv.target) return { cls: 'sig-wait', text: '↑ 已达目标参考位 ' + f(lv.target) + '，考虑分批止盈' };
+    if (lv.buyZone && p >= lv.buyZone[0] && p <= lv.buyZone[1]) return { cls: 'sig-buy', text: '● 处于买入区间 ' + f(lv.buyZone[0]) + '–' + f(lv.buyZone[1]) + '，可分批布局' };
+    if (lv.buyZone && p > lv.buyZone[1]) return { cls: 'sig-wait', text: '… 高于买入区间上沿，等待回调至 ' + f(lv.buyZone[0]) + '–' + f(lv.buyZone[1]) };
+    return { cls: 'sig-neutral', text: TIER_DEFAULT[s.tier] || '按计划执行' };
+  }
+
+  // ---------- 标签防重叠排布 ----------
+  function layoutLabels(items, top, bottom, gap) {
+    if (!items.length) return items;
+    items.sort(function (a, b) { return a.y - b.y; });
+    var i, y = top;
+    for (i = 0; i < items.length; i++) { items[i].ly = Math.max(items[i].y, y); y = items[i].ly + gap; }
+    var last = items[items.length - 1].ly;
+    if (last > bottom) {
+      var shift = last - bottom;
+      for (i = 0; i < items.length; i++) items[i].ly -= shift;
+      for (i = items.length - 2; i >= 0; i--) if (items[i].ly > items[i + 1].ly - gap) items[i].ly = items[i + 1].ly - gap;
+      if (items[0].ly < top) {
+        var d2 = top - items[0].ly;
+        for (i = 0; i < items.length; i++) items[i].ly += d2;
+      }
+    }
+    return items;
+  }
+
+  // ---------- 主图：价格 + 90%筹码成本带（2025-04 起） ----------
+  function priceChipChart(s) {
+    var ser = seriesOf(s);
+    var dates = ser.dates, close = ser.close;
+    var n = dates.length;
+    if (!n) return { html: '', meta: null };
+    var rng = rangeDef();
+    var i0 = (rng.days && rng.days < n) ? n - rng.days : 0;
+    var d = dates.slice(i0), c = close.slice(i0);
+    var m = c.length;
+    var mc = padTo(ser.mcst, n).slice(i0), sc = padTo(ser.scr, n).slice(i0);
+    var low = [], high = [], i;
+    for (i = 0; i < m; i++) {
+      var base = (mc[i] != null) ? mc[i] : c[i];
+      var hw = base * ((sc[i] || 0) / 100);
+      low.push(base - hw); high.push(base + hw);
+    }
+    var lv = s.levels || {};
+    var all = c.concat(low, high);
+    if (lv.stop != null) all.push(lv.stop);
+    if (lv.target != null) all.push(lv.target);
+    if (lv.buyZone) { all.push(lv.buyZone[0]); all.push(lv.buyZone[1]); }
+    var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
+    var padv = (mx - mn) * 0.06 || 1;
+    mn -= padv; mx += padv;
+
+    var W = 460, H = 172, padL = 44, padR = 58, padT = 14, padB = 24;
+    var x0 = padL, x1 = W - padR, y0 = padT, y1 = H - padB;
+    function X(i) { return x0 + (m <= 1 ? 0 : i * (x1 - x0) / (m - 1)); }
+    function Y(v) { return y1 - (v - mn) * (y1 - y0) / (mx - mn); }
+    function pathOf(arr) { var p = ''; for (var k = 0; k < arr.length; k++) p += (k ? 'L' : 'M') + X(k).toFixed(1) + ',' + Y(arr[k]).toFixed(1); return p; }
+
+    var svg = '';
+    // 绘图区底色
+    svg += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '" fill="#fbfcfd"/>';
+    // 网格 + 左侧刻度
+    var ticks = 4;
+    for (i = 0; i <= ticks; i++) {
+      var gy = y0 + i * (y1 - y0) / ticks;
+      var gv = mx - (mx - mn) * i / ticks;
+      svg += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="#eef0f3" stroke-width="1"/>';
+      svg += '<text x="' + (x0 - 5) + '" y="' + (gy + 3).toFixed(1) + '" font-size="9" fill="#8a95a3" text-anchor="end">' + gv.toFixed(2) + '</text>';
+    }
+    // 买入区间带
+    if (lv.buyZone) {
+      var by1 = Y(Math.max(lv.buyZone[0], lv.buyZone[1])), by2 = Y(Math.min(lv.buyZone[0], lv.buyZone[1]));
+      svg += '<rect x="' + x0 + '" y="' + by1.toFixed(1) + '" width="' + (x1 - x0) + '" height="' + Math.max(by2 - by1, 1.5).toFixed(1) + '" fill="#c62828" opacity="0.07"/>';
+    }
+    // 90%成本区间带（市场成本 ± 集中度×市场成本）
+    var upPath = '', dnPath = '';
+    for (i = 0; i < m; i++) upPath += (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(high[i]).toFixed(1);
+    for (i = m - 1; i >= 0; i--) dnPath += 'L' + X(i).toFixed(1) + ',' + Y(low[i]).toFixed(1);
+    svg += '<path d="' + upPath + dnPath + 'Z" fill="#1f5fd0" opacity="0.13"/>';
+    svg += '<path d="' + upPath + '" fill="none" stroke="#1f5fd0" stroke-width="0.9" opacity="0.55"/>';
+    svg += '<path d="' + dnPath + '" fill="none" stroke="#1f5fd0" stroke-width="0.9" opacity="0.55"/>';
+    // 止损 / 目标
+    if (lv.stop != null) svg += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(lv.stop).toFixed(1) + '" y2="' + Y(lv.stop).toFixed(1) + '" stroke="#0a8f4c" stroke-width="1" stroke-dasharray="5 3"/>';
+    if (lv.target != null) svg += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(lv.target).toFixed(1) + '" y2="' + Y(lv.target).toFixed(1) + '" stroke="#1f5fd0" stroke-width="1" stroke-dasharray="5 3"/>';
+    // 市场平均成本线
+    if (ser.mcst && ser.mcst.length) svg += '<path d="' + pathOf(mc) + '" fill="none" stroke="#1f5fd0" stroke-width="1.2"/>';
+    // 收盘价线
+    svg += '<path d="' + pathOf(c) + '" fill="none" stroke="#1c2733" stroke-width="1.7"/>';
+    // X 轴刻度
+    var xt = 4;
+    for (i = 0; i <= xt; i++) {
+      var idx = Math.round(i * (m - 1) / xt);
+      var lab = String(d[idx] || '').slice(2, 7);
+      svg += '<line x1="' + X(idx).toFixed(1) + '" x2="' + X(idx).toFixed(1) + '" y1="' + y1 + '" y2="' + (y1 + 3) + '" stroke="#c8ced6" stroke-width="1"/>';
+      var anchor = i === 0 ? 'start' : (i === xt ? 'end' : 'middle');
+      var tx = i === 0 ? x0 : (i === xt ? x1 : X(idx));
+      svg += '<text x="' + tx.toFixed(1) + '" y="' + (y1 + 14) + '" font-size="9" fill="#8a95a3" text-anchor="' + anchor + '">' + lab + '</text>';
+    }
+    // 右侧标签（防重叠）
+    var labs = [];
+    if (lv.stop != null) labs.push({ y: Y(lv.stop), text: '止损 ' + f(lv.stop), color: '#0a8f4c' });
+    if (lv.target != null) labs.push({ y: Y(lv.target), text: '目标 ' + f(lv.target), color: '#1f5fd0' });
+    if (ser.mcst && ser.mcst.length && mc[m - 1] != null) labs.push({ y: Y(mc[m - 1]), text: '均本 ' + f(mc[m - 1]), color: '#1f5fd0' });
+    labs.push({ y: Y(c[m - 1]), text: '现价 ' + f(c[m - 1]), color: '#d9302c', bold: 1 });
+    layoutLabels(labs, y0 + 4, y1 - 2, 11);
+    for (i = 0; i < labs.length; i++) {
+      var L = labs[i];
+      svg += '<line x1="' + x1 + '" x2="' + (x1 + 4) + '" y1="' + L.y.toFixed(1) + '" y2="' + L.ly.toFixed(1) + '" stroke="' + L.color + '" stroke-width="0.8" opacity="0.7"/>';
+      svg += '<text x="' + (x1 + 6) + '" y="' + (L.ly + 3).toFixed(1) + '" font-size="9" fill="' + L.color + '"' + (L.bold ? ' font-weight="700"' : '') + '>' + L.text + '</text>';
+    }
+    // 现价点 + 十字光标层
+    svg += '<circle cx="' + X(m - 1).toFixed(1) + '" cy="' + Y(c[m - 1]).toFixed(1) + '" r="3" fill="#d9302c"/>';
+    svg += '<g class="cross" style="display:none"><line class="cx" x1="0" x2="0" y1="' + y0 + '" y2="' + y1 + '" stroke="#8a95a3" stroke-width="0.8" stroke-dasharray="3 2"/>' +
+      '<circle class="cd" cx="0" cy="0" r="2.6" fill="#1c2733"/></g>';
+    svg += '<rect class="hit" x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '" fill="transparent" style="cursor:crosshair"/>';
+
+    var first = c[0], last = c[m - 1];
+    var chg = first ? (last - first) / first * 100 : 0;
+    var hi = Math.max.apply(null, c), lo = Math.min.apply(null, c);
+    var pos = (hi - lo) > 0 ? (last - lo) / (hi - lo) * 100 : 50;
+    var cap = '<span>' + d[0] + ' → ' + d[m - 1] + '（' + m + ' 个交易日）</span>' +
+      '<span>区间涨跌 <b style="color:' + (chg >= 0 ? 'var(--up)' : 'var(--down)') + '">' + fmtPct(chg) + '</b> ｜ 高 ' + f(hi) + ' ｜ 低 ' + f(lo) + ' ｜ 现价分位 ' + pos.toFixed(0) + '%</span>';
+
+    var legend = '<div class="chart-legend">' +
+      '<span><i style="background:#1c2733"></i>收盘价</span>' +
+      '<span><i style="background:#1f5fd0"></i>市场平均成本</span>' +
+      '<span><i style="background:#1f5fd0;opacity:.25"></i>90%成本区间</span>' +
+      '<span><i style="background:#c62828;opacity:.35"></i>买入区间</span>' +
+      '<span><i style="background:#0a8f4c"></i>止损</span>' +
+      '<span><i style="background:#1f5fd0;opacity:.6"></i>目标</span>' +
+      '</div>';
+
+    var html = '<div class="block">' +
+      '<div class="cap">' + cap + '</div>' + legend +
+      '<div class="chart-wrap" data-code="' + esc(s.code) + '">' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' + svg + '</svg>' +
+      '<div class="tooltip"></div>' +
+      '</div></div>';
+
+    return {
+      html: html,
+      meta: { W: W, H: H, x0: x0, x1: x1, y0: y0, y1: y1, m: m, d: d, c: c, mc: mc, sc: sc, low: low, high: high, mn: mn, mx: mx }
+    };
+  }
+
+  // ---------- 小图：筹码指标走势 ----------
+  function miniChart(values, color, zero) {
+    var v = [];
+    for (var k = 0; k < values.length; k++) if (values[k] != null) v.push(values[k]);
+    if (v.length < 2) return '';
+    var W = 152, H = 50, x0 = 4, x1 = 148, y0 = 5, y1 = 43;
+    var mn = Math.min.apply(null, v), mx = Math.max.apply(null, v);
+    if (zero) { mn = Math.min(mn, 0); mx = Math.max(mx, 0); }
+    var rg = (mx - mn) || 1;
+    var m = values.length;
+    function X(i) { return x0 + (m <= 1 ? 0 : i * (x1 - x0) / (m - 1)); }
+    function Y(val) { return y1 - (val - mn) * (y1 - y0) / rg; }
+    var p = '', started = false, lastI = 0;
+    for (var i = 0; i < m; i++) {
+      if (values[i] == null) continue;
+      p += (started ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(values[i]).toFixed(1);
+      started = true; lastI = i;
+    }
+    var area = p + 'L' + X(lastI).toFixed(1) + ',' + y1 + 'L' + X(0).toFixed(1) + ',' + y1 + 'Z';
+    var zeroLine = zero ? '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) + '" stroke="#c8ced6" stroke-width="0.9" stroke-dasharray="3 2"/>' : '';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
+      '<path d="' + area + '" fill="' + color + '" opacity="0.10"/>' +
+      zeroLine +
+      '<path d="' + p + '" fill="none" stroke="' + color + '" stroke-width="1.4"/>' +
+      '<circle cx="' + X(lastI).toFixed(1) + '" cy="' + Y(values[lastI]).toFixed(1) + '" r="2.2" fill="' + color + '"/>' +
+      '</svg>';
+  }
+
+  function miniCell(title, values, color, zero, digits, suffix) {
+    if (!values || values.length < 2) return '';
+    var fv = null, lv2 = null, k;
+    for (k = 0; k < values.length; k++) if (values[k] != null) { fv = values[k]; break; }
+    for (k = values.length - 1; k >= 0; k--) if (values[k] != null) { lv2 = values[k]; break; }
+    var clean = values.filter(function (x) { return x != null; });
+    var mnv = Math.min.apply(null, clean), mxv = Math.max.apply(null, clean);
+    var dv = (lv2 - fv);
+    var arrow = dv < -0.001 ? '↓' : (dv > 0.001 ? '↑' : '→');
+    return '<div class="mini">' +
+      '<div class="t"><span>' + esc(title) + '</span><b style="color:' + color + '">' + f(lv2, digits) + (suffix || '') + '</b></div>' +
+      miniChart(values, color, zero) +
+      '<div class="r">期初 ' + f(fv, digits) + ' → 末 ' + f(lv2, digits) + '（' + arrow + f(Math.abs(dv), digits) + '）｜ 区间 ' + f(mnv, digits) + '–' + f(mxv, digits) + '</div>' +
+      '</div>';
+  }
+
+  // ---------- 筹码区间与位置判断 ----------
+  function chipRange(c, price) {
+    if (!c) return null;
+    var m = (c.mcst != null) ? c.mcst : ((c.cycInf != null) ? c.cycInf : ((c.cyc3 != null) ? c.cyc3 : (price || 0)));
+    var half = m * ((c.scr || 0) / 100);
+    return { low: m - half, high: m + half, mid: m };
+  }
+  function chipZone(c, price) {
+    var r = chipRange(c, price);
+    if (!r) return { cls: '', short: '—', text: '筹码数据缺失' };
+    if (price < r.low) return { cls: 'pos-bad', short: '深度套牢区', text: '现价位于 90% 成本区间下沿之下，绝大多数筹码处于浮亏状态，上方 ' + f(r.low) + '–' + f(r.high) + ' 为解套抛压带' };
+    if (price < r.mid) return { cls: 'pos-bad', short: '成本区下半部', text: '现价在成本区下半部，市场平均成本 ' + f(r.mid) + ' 是上方首要压力位，多数筹码仍小幅浮亏' };
+    if (price < r.high) return { cls: 'pos-good', short: '成本区上半部', text: '现价在成本区上半部，多数筹码已获利，市场平均成本 ' + f(r.mid) + ' 附近转为支撑' };
+    return { cls: 'pos-good', short: '普遍获利区', text: '现价已高于 90% 成本区间上沿，获利盘充足，注意随时可能释放的获利抛压' };
+  }
+
+  // ---------- 产业链链路图（静态图示，随页面维护；新增自选股时在此补对应代码的图） ----------
+  var CHAIN_MAP = {
+    '603045': {
+      up: [{ t: '白银', s: '自建回收闭环对冲' }, { t: '铜及铜合金', s: '' }],
+      mid: { t: '福达合金', s: '银基电接触材料·全球龙头' },
+      down: [{ t: '低压电器', s: '正泰/施耐德/ABB' }, { t: '数据中心·储能', s: '继电器/连接器触点' }, { t: '新能源车', s: '电控触点' }],
+      note: '银占成本大头，银价上行期利润含库存增值'
+    },
+    '002466': {
+      up: [{ t: '格林布什锂矿', s: '全球最优质硬岩锂矿' }, { t: 'SQM智利盐湖', s: '参股约22%' }],
+      mid: { t: '天齐锂业', s: '锂精矿+锂化工品·自给率≈100%' },
+      down: [{ t: '电芯/正极材料', s: '宁德时代等' }, { t: '新能源车', s: '' }, { t: '储能', s: '' }],
+      note: '最上游资源端：成本全球最低档，锂价是唯一核心变量'
+    },
+    '002149': {
+      up: [{ t: '海绵钛/锆/铌', s: '稀有金属原料' }, { t: '西北有色院', s: '同一科研体系支撑' }],
+      mid: { t: '西部材料', s: '稀有金属深加工·钛材为主' },
+      down: [{ t: '航空航天', s: '钛材结构件' }, { t: '核电', s: '控制棒国内唯一' }, { t: '军工·化工', s: '铌合金/复合材料' }],
+      note: '核电+航天题材稀缺，估值已高，订单兑现是关键'
+    },
+    '600114': {
+      up: [{ t: '铁/铜/不锈钢粉', s: '金属粉末原料' }, { t: '软磁合金粉', s: 'SMC软磁原料' }],
+      mid: { t: '东睦股份', s: 'P&S/SMC/MIM三工艺平台' },
+      down: [{ t: '折叠屏铰链', s: '中报收入+219%' }, { t: 'AI芯片电感', s: '算力供电核心' }, { t: '汽车·家电', s: '传统基本盘' }],
+      note: '成长看折叠屏+AI电感，传统业务是主要拖累'
+    },
+    '600089': {
+      up: [{ t: '电工钢/铜/工业硅', s: '原材料' }, { t: '煤炭/电力', s: '自备成本优势' }],
+      mid: { t: '特变电工', s: '输变电+多晶硅+电力工程' },
+      down: [{ t: '电网/特高压', s: '国网招标' }, { t: '新能源电站', s: '多晶硅→组件→EPC' }, { t: '海外工程', s: '沙特大单' }],
+      note: '变压器全球第一；多晶硅亏损拖累，输变电是压舱石'
+    },
+    '603019': {
+      up: [{ t: '海光信息', s: '参股·CPU/DCU芯片' }, { t: '液冷/存储/网络', s: '部件供应' }],
+      mid: { t: '中科曙光', s: '服务器总装+液冷+算力集群' },
+      down: [{ t: '互联网/运营商', s: '大模型训练需求' }, { t: '科研院所·信创', s: '国产化替代' }],
+      note: '液冷市占>50%，利润近半来自海光投资收益'
+    }
+  };
+
+  function chainNode(x, y, w, h, node, isCenter) {
+    var fill = isCenter ? '#eef3fd' : '#f3f5f8';
+    var stroke = isCenter ? '#1f5fd0' : '#d9dee5';
+    var sw = isCenter ? 1.4 : 1;
+    var out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>';
+    var cx = x + w / 2;
+    if (isCenter) {
+      out += '<text x="' + cx + '" y="' + (y + 17) + '" font-size="12" font-weight="700" fill="#1f5fd0" text-anchor="middle">' + esc(node.t) + '</text>';
+      if (node.s) out += '<text x="' + cx + '" y="' + (y + 30) + '" font-size="8.5" fill="#5a6572" text-anchor="middle">' + esc(node.s) + '</text>';
+    } else if (node.s) {
+      out += '<text x="' + cx + '" y="' + (y + 13.5) + '" font-size="10.5" font-weight="600" fill="#1c2733" text-anchor="middle">' + esc(node.t) + '</text>';
+      out += '<text x="' + cx + '" y="' + (y + 24.5) + '" font-size="8.5" fill="#6b7684" text-anchor="middle">' + esc(node.s) + '</text>';
+    } else {
+      out += '<text x="' + cx + '" y="' + (y + h / 2 + 3.5) + '" font-size="10.5" font-weight="600" fill="#1c2733" text-anchor="middle">' + esc(node.t) + '</text>';
+    }
+    return out;
+  }
+
+  function chainArrow(x1, y1, x2, y2) {
+    var mx = (x1 + x2) / 2;
+    return '<path d="M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + (x2 - 5) + ',' + y2 + '" fill="none" stroke="#a9b3be" stroke-width="1.1"/>' +
+      '<path d="M' + x2 + ',' + y2 + ' l-6,-3.4 l0,6.8 Z" fill="#a9b3be"/>';
+  }
+
+  function chainDiagram(s) {
+    var c = CHAIN_MAP[s.code];
+    if (!c) return '';
+    var ups = c.up || [], dns = c.down || [];
+    var maxN = Math.max(ups.length, dns.length, 1);
+    var nodeH = 32, nodeGap = 12, midH = 44;
+    var nodesTop = 28;
+    var colH = maxN * nodeH + (maxN - 1) * nodeGap;
+    var xUp = 6, wUp = 138, xMid = 168, wMid = 126, xDn = 316, wDn = 138;
+    var cyMid = nodesTop + colH / 2 - midH / 2;
+    var midCx = xMid + wMid / 2;
+    var svg = '';
+    // 列背景
+    svg += '<rect x="' + (xUp - 4) + '" y="6" width="' + (wUp + 8) + '" height="' + (nodesTop + colH + 4 - 6) + '" rx="8" fill="#f8f9fb"/>';
+    svg += '<rect x="' + (xMid - 4) + '" y="6" width="' + (wMid + 8) + '" height="' + (nodesTop + colH + 4 - 6) + '" rx="8" fill="#f0f4fc"/>';
+    svg += '<rect x="' + (xDn - 4) + '" y="6" width="' + (wDn + 8) + '" height="' + (nodesTop + colH + 4 - 6) + '" rx="8" fill="#f8f9fb"/>';
+    // 列标题
+    svg += '<text x="' + (xUp + wUp / 2) + '" y="19" font-size="9.5" fill="#8a95a3" text-anchor="middle" letter-spacing="2">上游</text>';
+    svg += '<text x="' + midCx + '" y="19" font-size="9.5" fill="#1f5fd0" text-anchor="middle" font-weight="600">' + esc(s.chainRole || '公司') + '</text>';
+    svg += '<text x="' + (xDn + wDn / 2) + '" y="19" font-size="9.5" fill="#8a95a3" text-anchor="middle" letter-spacing="2">下游</text>';
+    // 连接线（画在节点下层，曲线汇聚到中心）
+    var i, yc, off, uy, dy;
+    off = (colH - (ups.length * nodeH + (ups.length - 1) * nodeGap)) / 2;
+    for (i = 0; i < ups.length; i++) {
+      yc = nodesTop + off + i * (nodeH + nodeGap) + nodeH / 2;
+      svg += chainArrow(xUp + wUp, yc, xMid - 2, nodesTop + colH / 2);
+    }
+    off = (colH - (dns.length * nodeH + (dns.length - 1) * nodeGap)) / 2;
+    for (i = 0; i < dns.length; i++) {
+      yc = nodesTop + off + i * (nodeH + nodeGap) + nodeH / 2;
+      svg += chainArrow(xMid + wMid, nodesTop + colH / 2, xDn - 2, yc);
+    }
+    // 节点
+    off = (colH - (ups.length * nodeH + (ups.length - 1) * nodeGap)) / 2;
+    for (i = 0; i < ups.length; i++) {
+      uy = nodesTop + off + i * (nodeH + nodeGap);
+      svg += chainNode(xUp, uy, wUp, nodeH, ups[i], false);
+    }
+    off = (colH - (dns.length * nodeH + (dns.length - 1) * nodeGap)) / 2;
+    for (i = 0; i < dns.length; i++) {
+      dy = nodesTop + off + i * (nodeH + nodeGap);
+      svg += chainNode(xDn, dy, wDn, nodeH, dns[i], false);
+    }
+    svg += chainNode(xMid, cyMid, wMid, midH, c.mid, true);
+    // 底部关联要点
+    var H;
+    if (c.note) {
+      svg += '<line x1="' + xUp + '" y1="' + (nodesTop + colH + 16) + '" x2="' + (xDn + wDn) + '" y2="' + (nodesTop + colH + 16) + '" stroke="#e3e6ea" stroke-dasharray="4 3"/>';
+      svg += '<text x="' + xUp + '" y="' + (nodesTop + colH + 28) + '" font-size="9" fill="#6b7684">关联要点：' + esc(c.note) + '</text>';
+      H = nodesTop + colH + 34;
+    } else {
+      H = nodesTop + colH + 10;
+    }
+
+    return '<div class="chain-flow">' +
+      '<div class="cap"><span>产业链链路图 <b>上游 → ' + esc(s.name) + ' → 下游</b></span><span>箭头方向 = 供应流向</span></div>' +
+      '<svg viewBox="0 0 460 ' + H + '" preserveAspectRatio="xMidYMid meet">' + svg + '</svg>' +
+      '</div>';
+  }
+
+  // ---------- 卡片 ----------
+  function cardHTML(s, chartMetaStore) {
+    var snap = s.snapshot || {}, lv = s.levels || {}, pct = snap.pct || 0;
+    var sig = signal(s);
+    var ser = seriesOf(s);
+    var mc = ser.mcst || [], sc = ser.scr || [], asr = ser.asr || [], cyw = ser.cyw || [], ssrp = ser.ssrp || [], cyc1 = ser.cyc1 || [], cyc2 = ser.cyc2 || [], cyc3 = ser.cyc3 || [];
+    var ch = {
+      scr: lastVal(sc), scrTrend: sc, asr: lastVal(asr), cyw: lastVal(cyw),
+      mcst: lastVal(mc), ssrp: lastVal(ssrp),
+      cyc1: lastVal(cyc1), cyc2: lastVal(cyc2), cyc3: lastVal(cyc3),
+      date: ser.dates && ser.dates.length ? ser.dates[ser.dates.length - 1] : ''
+    };
+    var r = chipRange(ch, snap.price), z = chipZone(ch, snap.price);
+    var strength = (s.strengths || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var weak = (s.weaknesses || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var trig = (s.triggers || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var bz = lv.buyZone ? f(lv.buyZone[0]) + ' – ' + f(lv.buyZone[1]) : '—';
+    var chainSvg = chainDiagram(s);
+
+    var chart = priceChipChart(s);
+    if (chartMetaStore && chart.meta) chartMetaStore[s.code] = chart.meta;
+
+    var scrFrom = firstVal(sc), scrDelta = (scrFrom != null && ch.scr != null) ? (ch.scr - scrFrom) : null;
+    var scrNote = scrDelta == null ? '—' : (scrDelta < -0.2 ? '趋向集中' : (scrDelta > 0.2 ? '趋向分散' : '基本稳定'));
+    var cywNote = ch.cyw == null ? '—' : (ch.cyw > 10 ? '主力控盘' : (ch.cyw < -10 ? '散户主导' : '控盘中性'));
+    var mcFrom = firstVal(mc);
+    var mcDelta = (mcFrom != null && ch.mcst != null) ? (ch.mcst - mcFrom) : null;
+
+    var metrics = '<div class="chip-metrics">' +
+      '<div class="m"><span>市场平均成本</span><b>' + f(ch.mcst) + (snap.price != null && ch.mcst != null ? '<i style="font-style:normal;font-size:10px;color:var(--muted);font-weight:400">（现价' + (snap.price < ch.mcst ? '低' : '高') + Math.abs((snap.price - ch.mcst) / ch.mcst * 100).toFixed(1) + '%）</i>' : '') + '</b></div>' +
+      '<div class="m"><span>90%成本区间</span><b>' + (r ? f(r.low) + ' – ' + f(r.high) : '—') + '</b></div>' +
+      '<div class="m"><span>筹码峰</span><b>' + f(ch.ssrp) + '</b></div>' +
+      '<div class="m"><span>集中度 SCR（越小越集中）</span><b>' + f(ch.scr) + ' <i style="font-style:normal;font-size:10px;font-weight:400;color:var(--muted)">' + esc(scrNote) + '</i></b></div>' +
+      '<div class="m"><span>浮筹比例 ASR</span><b>' + f(ch.asr, 1) + '%</b></div>' +
+      '<div class="m"><span>主力控盘 CYW</span><b class="' + (ch.cyw > 0 ? 'pos-good' : 'pos-bad') + '">' + f(ch.cyw, 1) + ' <i style="font-style:normal;font-size:10px;font-weight:400;color:var(--muted)">' + esc(cywNote) + '</i></b></div>' +
+      '<div class="m"><span>成本均线 CYC 5/13/34</span><b>' + f(ch.cyc1) + ' / ' + f(ch.cyc2) + ' / ' + f(ch.cyc3) + '</b></div>' +
+      '<div class="m"><span>区间筹码变化（SCR / 均本）</span><b>' + (scrFrom == null ? '—' : f(scrFrom) + '→' + f(ch.scr)) + ' ｜ ' + (mcFrom == null ? '—' : f(mcFrom) + '→' + f(ch.mcst)) + (mcDelta == null ? '' : '（' + (mcDelta < 0 ? '下移 ' : '上移 ') + f(Math.abs(mcDelta)) + '）') + '</b></div>' +
+      '</div>';
+
+    var minis = '<div class="mini-row">' +
+      miniCell('集中度 SCR（越小越集中）', sc, '#6a1b9a', false, 2, '') +
+      miniCell('浮筹比例 ASR（%）', asr, '#e07b00', false, 1, '%') +
+      miniCell('主力控盘 CYW（正=控盘）', cyw, '#0a8f4c', true, 1, '') +
+      '</div>';
+
+    return '<div class="card">' +
+      '<div class="card-head"><span class="name">' + esc(s.name) + '</span><span class="code">' + esc(s.code) + '</span>' +
+      '<span class="badge ' + (TIER_CLASS[s.tier] || 'tier-neutral') + '">' + esc(s.tier) + '</span>' +
+      '<span class="role">' + esc(s.chainRole) + '</span></div>' +
+      '<div class="price-row"><span class="price">' + f(snap.price) + '</span>' +
+      '<span class="pct ' + (pct >= 0 ? 'up' : 'down') + '">' + fmtPct(pct) + '</span>' +
+      '<span style="font-size:12px;color:var(--muted)">' + esc(snap.time || '') + '</span></div>' +
+      '<div class="stats"><span>PE(TTM) <b>' + f(snap.pe, 1) + '</b></span>' +
+      '<span>股息率 <b>' + (snap.divYield != null ? f(snap.divYield, 2) + '%' : '—') + '</b></span>' +
+      '<span>总市值 <b>' + esc(snap.mktCap || '—') + '</b></span></div>' +
+      '<div class="levels">' +
+      '<div class="lv"><span>买入区间</span><b>' + bz + '</b></div>' +
+      '<div class="lv"><span>止损</span><b style="color:var(--down)">' + f(lv.stop) + '</b></div>' +
+      '<div class="lv"><span>目标参考</span><b style="color:var(--accent)">' + f(lv.target) + '</b></div>' +
+      '</div>' +
+      '<div class="signal ' + sig.cls + '">' + sig.text + '</div>' +
+      chart.html +
+      minis +
+      '<div class="chip-metrics-title" style="font-size:11px;color:var(--muted);margin-top:12px;">当前筹码快照（' + esc(ch.date) + ' 日线）｜ <span class="' + z.cls + '">' + esc(z.short) + '</span></div>' +
+      metrics +
+      '<div class="chip-note ' + z.cls + '">' + esc(z.text) + '。</div>' +
+      '<div class="chip-note">集中度(SCR)、浮筹比例(ASR)、主力控盘(CYW)、筹码峰(SSRP)、成本均线(CYC)、市场成本(MCST)均为通达信官方日线指标；90% 成本区间按「市场成本 ± 集中度 × 市场成本」逐日推算。</div>' +
+      (chainSvg ? '<details><summary>产业链：链路图示 / 优势 / 短板 / 跟踪要点与纪律</summary>' + chainSvg
+        : '<details><summary>产业链定位：优势 / 短板 / 跟踪要点与纪律</summary>') +
+      '<div class="sec"><h4>优势</h4><ul>' + strength + '</ul></div>' +
+      '<div class="sec"><h4>短板</h4><ul>' + weak + '</ul></div>' +
+      '<div class="sec"><h4>跟踪要点与纪律</h4><ul>' + trig + '</ul></div>' +
+      '</details></div>';
+  }
+
+  function firstVal(a) { for (var i = 0; i < a.length; i++) if (a[i] != null) return a[i]; return null; }
+  function lastVal(a) { for (var i = a.length - 1; i >= 0; i--) if (a[i] != null) return a[i]; return null; }
+
+  // ---------- 交互：十字光标 + 提示框 ----------
+  function bindHover() {
+    var wraps = document.querySelectorAll('.chart-wrap');
+    for (var wi = 0; wi < wraps.length; wi++) {
+      (function (wrap) {
+        var code = wrap.getAttribute('data-code');
+        var meta = CHARTS[code];
+        var svg = wrap.querySelector('svg');
+        var tip = wrap.querySelector('.tooltip');
+        var cross = wrap.querySelector('.cross');
+        if (!meta || !svg || !tip) return;
+        var cx = wrap.querySelector('.cx'), cd = wrap.querySelector('.cd');
+        var lvCfg = null;
+        for (var si = 0; si < D.stocks.length; si++) if (D.stocks[si].code === code) lvCfg = D.stocks[si].levels || {};
+        function move(e) {
+          var t = (e.touches && e.touches[0]) ? e.touches[0] : e;
+          var rect = svg.getBoundingClientRect(), wrect = wrap.getBoundingClientRect();
+          if (!rect.width) return;
+          var scale = rect.width / meta.W;
+          var vx = (t.clientX - rect.left) / scale;
+          var ratio = (vx - meta.x0) / (meta.x1 - meta.x0);
+          var i = Math.round(ratio * (meta.m - 1));
+          if (i < 0) i = 0; if (i > meta.m - 1) i = meta.m - 1;
+          var vxs = meta.x0 + i * (meta.x1 - meta.x0) / Math.max(meta.m - 1, 1);
+          var vy = meta.y1 - (meta.c[i] - meta.mn) * (meta.y1 - meta.y0) / (meta.mx - meta.mn);
+          var px = vxs * scale, py = vy * scale;
+          if (cross) {
+            cross.style.display = '';
+            if (cx) { cx.setAttribute('x1', vxs.toFixed(1)); cx.setAttribute('x2', vxs.toFixed(1)); }
+            if (cd) { cd.setAttribute('cx', vxs.toFixed(1)); cd.setAttribute('cy', vy.toFixed(1)); }
+          }
+          var lo = meta.low[i], hi = meta.high[i];
+          tip.innerHTML = '<b>' + meta.d[i] + '</b><br>现价 <b>' + f(meta.c[i]) + '</b>' +
+            (meta.mc[i] != null ? '<br>均本 <b>' + f(meta.mc[i]) + '</b>' : '') +
+            (lo != null ? '<br>90%成本 <b>' + f(lo) + '–' + f(hi) + '</b>' : '') +
+            (meta.sc[i] != null ? '<br>集中度 <b>' + f(meta.sc[i]) + '</b>' : '');
+          var left = (rect.left - wrect.left) + px;
+          var minL = 70, maxL = wrect.width - 70;
+          if (left < minL) left = minL; if (left > maxL) left = maxL;
+          tip.style.left = left + 'px';
+          tip.style.top = ((rect.top - wrect.top) + py) + 'px';
+          tip.style.display = 'block';
+        }
+        function leave() { if (tip) tip.style.display = 'none'; if (cross) cross.style.display = 'none'; }
+        svg.addEventListener('mousemove', move);
+        svg.addEventListener('mouseleave', leave);
+        svg.addEventListener('touchstart', move, { passive: true });
+        svg.addEventListener('touchmove', move, { passive: true });
+        svg.addEventListener('touchend', leave);
+      })(wraps[wi]);
+    }
+  }
+
+  // ---------- 顶部与工具栏 ----------
+  document.getElementById('meta-line').innerHTML =
+    '更新时间：' + esc(D.updatedAt) + ' ｜ 数据区间：' + esc(D.dataStart || '—') + ' 起至今 ｜ 来源：' + esc(D.source || '通达信') +
+    ' ｜ 自动化任务：每交易日 15:05 收盘更新并推送邮件';
+  document.getElementById('stock-count').textContent = D.stocks.length + ' 只';
+  document.getElementById('market-note').innerHTML = '<b>盘面研判：</b>' + esc(D.marketNote || '');
+
+  document.getElementById('chain').innerHTML = D.stocks.map(function (s) {
+    return '<span class="chip">' + esc(s.name) + '<b style="color:var(--muted);font-weight:400;">（' + esc(s.chainRole) + '）</b></span>';
+  }).join('<span class="arrow">→</span>') +
+    '<span class="arrow" style="margin-left:6px;">共同主线：AI算力 + 新型电力系统资本开支</span>';
+
+  function renderSeg() {
+    document.getElementById('range-seg').innerHTML = RANGES.map(function (r) {
+      return '<button type="button" data-range="' + r.key + '" class="' + (r.key === curRange ? 'on' : '') + '">' + esc(r.label) + '</button>';
+    }).join('');
+  }
+
+  function render() {
+    CHARTS = {};
+    grid.innerHTML = D.stocks.map(function (s) { return cardHTML(s, CHARTS); }).join('');
+    bindHover();
+    if (EXPAND_ALL) {
+      var dts = document.querySelectorAll('details');
+      for (var di = 0; di < dts.length; di++) dts[di].open = true;
+    }
+  }
+
+  document.getElementById('range-seg').addEventListener('click', function (e) {
+    var b = e.target;
+    if (!b || b.tagName !== 'BUTTON') return;
+    var k = b.getAttribute('data-range');
+    if (!k || k === curRange) return;
+    curRange = k;
+    renderSeg();
+    render();
+  });
+
+  renderSeg();
+  render();
+})();
+</script>
+</body>
+</html>
