@@ -437,6 +437,37 @@
       border-radius: 7px;
     }
 
+    .top-action .msg-icon-wrap {
+      position: relative;
+      display: block;
+      width: 22px;
+      height: 22px;
+      margin: 0 auto 3px;
+    }
+    .top-action .icon-msg {
+      display: block;
+      width: 22px;
+      height: 22px;
+    }
+    .home-msg-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #f04b42;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 15px;
+      text-align: center;
+      white-space: nowrap;
+      box-sizing: border-box;
+      border: 1.5px solid #fff;
+    }
+
     .banner {
       aspect-ratio: 1179 / 375;
       background:
@@ -1734,7 +1765,7 @@
 
     .tool-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px 6px;
       padding: 14px 2px 0;
       background: var(--card);
@@ -2603,12 +2634,25 @@
       filter: drop-shadow(0 14px 20px rgba(255,100,70,.2));
     }
 
-    .community-card {
+    /* ===== 首页资讯卡（消息-资讯搬迁到首页，替代原交流社区） ===== */
+    .home-news-card {
       margin-top: 14px;
-      padding: 16px;
-      border-radius: 20px 20px 0 0;
+      padding: 16px 16px 8px;
+      border-radius: 14px 14px 0 0;
       background: var(--card);
       box-shadow: var(--shadow);
+    }
+
+    .home-news-more {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .section-head {
@@ -2616,135 +2660,224 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .section-title {
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .community-feed {
-      display: grid;
-      gap: 14px;
-    }
-
-    .community-post {
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .community-post:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .community-post-head {
-      display: grid;
-      grid-template-columns: 52px minmax(0, 1fr) auto;
-      gap: 12px;
-      align-items: start;
-    }
-
-    .avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 40% 36%, #ffffff 0 16%, transparent 18%),
-        radial-gradient(circle at 52% 52%, #3a3f47 0 24%, transparent 26%),
-        linear-gradient(180deg, #f1f3f8, #dce2eb);
-      overflow: hidden;
-    }
-
-    .avatar.brand {
-      display: grid;
-      place-items: center;
-      background: linear-gradient(180deg, #fff4f1, #ffe2da);
-      color: #f05c3b;
-      font-size: 11px;
-      font-weight: 800;
-      line-height: 1.15;
-      text-align: center;
-      border: 1px solid #ffd8cf;
-    }
-
-    .avatar.soft {
-      background:
-        radial-gradient(circle at 34% 34%, #ffffff 0 11%, transparent 12%),
-        radial-gradient(circle at 58% 50%, #ffd1c6 0 24%, transparent 25%),
-        linear-gradient(180deg, #fff6f3, #ffd8cf);
-      border: 1px solid #ffe0d7;
-    }
-
-    .avatar.sunset {
-      background:
-        radial-gradient(circle at 34% 34%, #ffffff 0 11%, transparent 12%),
-        radial-gradient(circle at 56% 50%, #ffb399 0 24%, transparent 25%),
-        linear-gradient(180deg, #fff1ea, #ffc4b1);
-      border: 1px solid #ffd6ca;
-    }
-
-    .community-name {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       font-size: 17px;
       font-weight: 900;
+      line-height: 1;
+      letter-spacing: .2px;
+      color: #1f2329;
     }
 
-    .badge {
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #f6a348, #ef7f10);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      display: inline-grid;
-      place-items: center;
+    .home-news-feed {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);   /* 钉死列宽：聚焦双卡、长标题不得反向撑宽 */
+      gap: 0;
     }
 
-    .community-time {
-      margin-top: 4px;
-      color: #b1b7c0;
-      font-size: 13px;
-      font-weight: 600;
+    /* 首页与资讯页共用的每日收评 | 公告精选：双卡并排、同高对齐 */
+    .home-news-focus {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 2px 0 6px;
+      min-width: 0;
     }
-
-    .community-post-body {
-      margin: 10px 0 0 64px;
-      color: #2f343b;
-      font-size: 15px;
-      line-height: 1.72;
-      word-break: break-word;
+    .home-news-focus-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;   /* 双卡内部均匀撑开，避免出现空洞 */
+      min-width: 0;                 /* 关键：允许列宽收缩，长文本交给省略号，保证双卡严格等宽 */
+      min-height: 150px;
+      padding: 12px 12px 11px;
+      border-radius: 12px;
+      background: #f4f5f8;
+      border: 1px solid #eceef3;
+      overflow: hidden;
     }
-
-    .community-post-foot {
-      margin: 10px 0 0 64px;
+    .home-news-focus-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      color: #9ba2ad;
-      font-size: 13px;
-      font-weight: 600;
+      gap: 6px;
+      margin-bottom: 6px;
     }
-
-    .community-post-actions {
+    .home-news-focus-tag {
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #f0432e, #dc2f20);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      white-space: nowrap;
+    }
+    .home-news-focus-meta {
+      color: #959daa;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    /* 每日收评：指数两行，名称左、涨幅右对齐 */
+    .home-news-idx-row {
       display: flex;
       align-items: center;
-      gap: 16px;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: #4a4f5a;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .home-news-idx-row:last-child { margin-bottom: 0; }
+    .home-news-idx-row b {
+      flex: none;
+      min-width: 54px;
+      margin-left: auto;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .home-news-idx-row b.up { color: #e63726; }
+    .home-news-idx-row b.down { color: #1fa563; }
+    .home-news-focus-title {
+      margin-top: 0;
+      padding-top: 10px;
+      color: #1f2329;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* 公告精选：默认展示一只股票，股票名 + 公告标题（不展示条数） */
+    .home-news-stock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .home-news-stock-name {
+      min-width: 0;
+      color: #1f2329;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .community-post-action.like { color: #f2a11b; }
+    /* 资讯内部分组标题：精选热榜 / 最新资讯 */
+    .home-news-group-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 0 0;
+      color: #8b93a1;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: .2px;
+    }
+    .home-news-group-title::before {
+      content: "";
+      flex: none;
+      width: 3px;
+      height: 11px;
+      border-radius: 2px;
+      background: #e63726;
+    }
+    .home-news-group-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      margin-left: 2px;
+      background: #eef0f4;
+    }
 
-    .more-dots {
-      color: #9aa2ad;
-      font-size: 22px;
-      line-height: 1;
+    .home-news-row {
+      display: block;
+      width: 100%;
+      padding: 13px 0 12px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .home-news-row:last-child { border-bottom: 0; padding-bottom: 8px; }
+
+    .home-news-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .home-news-rank {
+      flex: none;
+      width: 22px;
+      height: 16px;
+      margin-top: 2px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #f0432e, #dc2f20);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      font-style: normal;
+      line-height: 16px;
+      text-align: center;
+    }
+
+    .home-news-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #1f2329;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .home-news-summary {
+      margin: 5px 0 0;
+      color: #7d8693;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .home-news-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 7px;
+      color: #99a2ae;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .home-news-meta .stats {
+      margin-left: auto;
+      color: #99a2ae;
+      font-weight: 500;
     }
 
     .bottom-nav {
@@ -2870,16 +3003,10 @@
       .tool-icon { width: 44px; height: 44px; }
       .feature-card,
       .strength-card,
-      .community-card { padding-left: 12px; padding-right: 12px; }
+      .home-news-card { padding-left: 12px; padding-right: 12px; }
       .preview-text { font-size: 14px; }
       .rating-row { grid-template-columns: 86px 1fr; font-size: 14px; }
       .stars { letter-spacing: 2px; font-size: 17px; }
-      .community-post-head { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 10px; }
-      .avatar { width: 46px; height: 46px; }
-      .community-name { font-size: 16px; }
-      .community-post-body,
-      .community-post-foot { margin-left: 56px; }
-      .community-post-body { font-size: 14px; }
     }
   
 
@@ -3583,7 +3710,6 @@ body.chat-open{overflow:hidden}
 .msg-img{margin-bottom:8px}
 .msg-img img{max-width:180px;max-height:140px;border-radius:10px;display:block;object-fit:cover}
 
-
 /* ── 事件卡片轮播（三级体系演示） ── */
 .event-carousel-wrap{
   /* horizontal snap container */
@@ -4118,7 +4244,6 @@ body.chat-open{overflow:hidden}
 .sector-stock-change.neu{color:#8c8c8c}
 .sector-stock-rank{font-size:11px;color:#a4a8b0}
 
-
 /* ================================================================ */
 /* 重要日常事件 轻量版详情页（橙色主题）                              */
 /* ================================================================ */
@@ -4209,7 +4334,6 @@ body.chat-open{overflow:hidden}
 .d2-impact-desc{font-size:12px;color:#777;line-height:1.6}
 
 /* 自选股（沿用 d-stock 样式，无需重写） */
-
 
 /* ================================================================ */
 /* 自选消息面板 — 重新设计                                           */
@@ -4393,7 +4517,6 @@ body.chat-open{overflow:hidden}
 .d3-sug-label{font-size:11px;font-weight:700;color:#e8413a;margin-bottom:4px}
 .d3-sug-text{font-size:12px;color:#555;line-height:1.65}
 
-
 /* ── 早盘个股关注轮播 ── */
 /* mc-outer 必须有明确宽度，mc-slide 的 100% 才能正确解析 */
 .mc-outer{position:relative;overflow-x:hidden;overflow-y:visible;width:100%}
@@ -4418,7 +4541,6 @@ body.chat-open{overflow:hidden}
 .mc-dots{display:flex;justify-content:center;gap:5px;padding:6px 0 2px}
 .mc-dot{width:5px;height:5px;border-radius:50%;background:#ddd;transition:all .25s;cursor:pointer}
 .mc-dot.active{width:16px;border-radius:3px;background:#e8413a}
-
 
 /* ── 视觉层级优化 ── */
 
@@ -4677,7 +4799,7 @@ body.chat-open{overflow:hidden}
   height: 50px;
   flex: 0 0 50px;
   display: grid;
-  grid-template-columns: 48px minmax(0,1fr) 82px;
+  grid-template-columns: 48px minmax(0,1fr) 124px;
   align-items: center;
   background: linear-gradient(180deg, #f43328 0%, #ef2d1f 100%);
   color: #fff;
@@ -4708,11 +4830,15 @@ body.chat-open{overflow:hidden}
   font-weight: 800;
   letter-spacing: .5px;
 }
-.tk-message-read {
-  justify-self: end;
-  min-width: 70px;
-  height: 32px;
-  margin-right: 8px;
+.tk-message-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-right: 10px;
+  min-width: 0;
+}
+.tk-message-header-btn {
   border: 0;
   background: transparent;
   color: #fff;
@@ -4720,6 +4846,195 @@ body.chat-open{overflow:hidden}
   font-weight: 800;
   font-family: inherit;
   cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+.tk-message-tabs {
+  flex: 0 0 auto;
+  display: flex;
+  height: 44px;
+  background: #fff;
+  border-bottom: 1px solid #eef0f4;
+  box-shadow: 0 4px 12px rgba(15,23,42,.03);
+}
+.tk-message-tab {
+  position: relative;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #8b93a1;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.tk-message-tab.active {
+  color: #ef2d1f;
+  font-weight: 800;
+}
+.tk-message-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #ef2d1f;
+}
+/* ===== 资讯列表：按 1.jpg / 2.jpg / 3.jpg 还原 ===== */
+/* 列表区整体白底、无左右内边距（分隔线需要通到屏幕两边） */
+.tk-message-scroll.is-news {
+  padding: 0 0 20px;
+  background: #fff;
+}
+/* —— 文章行：白底 + 通栏 1px 分隔线 —— */
+.tk-news-row {
+  position: relative;
+  padding: 16px 15px 15px;
+  background: #fff;
+  border-bottom: 1px solid #f0f1f5;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 带右侧缩略图的精选行：正文让出图片宽度 */
+.tk-news-row.has-thumb {
+  padding-right: 163px;
+  padding-bottom: 16px;
+}
+.tk-news-row-title {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #1f2329;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+/* 标题正文：固定在序号右侧成列，换行后不再退回最左，形成整齐的悬挂缩进 */
+.tk-news-row-title-text {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* 精选热榜的红色序号角标（26x16 圆角红块 + 白色数字） */
+.tk-news-rank {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 16px;
+  margin-top: 3.5px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #f0432e, #dc2f20);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  font-style: normal;
+  line-height: 1;
+}
+/* 摘要：一行、超出省略 */
+.tk-news-row-summary {
+  margin: 8px 0 0;
+  color: #7d8693;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tk-news-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  color: #99a1ad;
+  font-size: 11px;
+  font-weight: 500;
+}
+.tk-news-row.has-thumb .tk-news-row-meta { margin-top: 14px; }
+.tk-news-row-meta .stats {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+/* 右侧缩略图（134x76，右距 15，顶部对齐标题） */
+.tk-news-thumb {
+  position: absolute;
+  top: 16px;
+  right: 15px;
+  width: 134px;
+  height: 76px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #d7e2ee, #a3bdd9 55%, #7d99bd);
+  box-shadow: 0 4px 10px rgba(31, 45, 66, .10), inset 0 0 0 1px rgba(31, 45, 66, .05);
+}
+.tk-news-thumb.t2 { background: linear-gradient(135deg, #eedcd2, #d08a80 45%, #b0665f); }
+.tk-news-thumb.t3 { background: linear-gradient(135deg, #2f56ad, #16357c 55%, #d9c39c); }
+/* —— 每日收评 / 公告精选：与首页同款的双卡并排、同高对齐 —— */
+/* 资讯页外框：首尾留出 15px 与文章行对齐，底部补分隔线保持列表节奏 */
+.tk-news-focus {
+  padding: 14px 15px 10px;
+  border-bottom: 1px solid #f0f1f5;
+}
+.tk-news-focus .home-news-focus {
+  margin: 0;
+}
+/* 资讯页分组标题：左右留白与文章行（15px）对齐 */
+.tk-message-scroll.is-news > .home-news-group-title {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+/* —— 资讯详情：白色卡片承载正文，与列表页层次统一 —— */
+.tk-news-detail {
+  padding: 16px 16px 18px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+}
+.tk-news-detail-title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #1f2329;
+  margin: 0 0 10px;
+}
+.tk-news-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #eef0f4;
+  color: #99a1ad;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tk-news-detail-body {
+  color: #333a45;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.tk-news-detail-body p { margin: 0 0 14px; }
+.tk-news-detail-body p:last-child { margin-bottom: 0; }
+.tk-news-detail-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #eef0f4;
+  color: #8b93a1;
+  font-size: 12.5px;
+  font-weight: 700;
 }
 .tk-message-scroll {
   flex: 1;
@@ -4774,27 +5089,31 @@ body.chat-open{overflow:hidden}
   line-height: 15px;
   text-align: center;
 }
-.tk-message-preview {
-  margin-top: 8px;
-  color: #30343b;
-  font-size: 14px;
-  line-height: 1.6;
-  font-weight: 500;
-  word-break: break-word;
-}
 .tk-message-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   margin-top: 10px;
+  min-width: 0;
 }
 .tk-message-time {
+  flex: 0 0 auto;
   color: #b5bac3;
   font-size: 12px;
   font-weight: 600;
 }
+.tk-message-latest {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 500;
+}
 .tk-message-link {
+  flex: 0 0 auto;
   border: 0;
   background: transparent;
   color: #1683ff;
@@ -4811,6 +5130,235 @@ body.chat-open{overflow:hidden}
   font-weight: 600;
   white-space: pre-line;
 }
+
+/* —— 通知规则详情：字段化展示 —— */
+.tk-rule-title {
+  color: #20242a;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+.tk-rule-msg {
+  color: #30343b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.tk-rule-time {
+  margin-top: 8px;
+  color: #b5bac3;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tk-rule-link {
+  margin-top: 6px;
+  color: #1683ff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tk-message-item[data-item-index] {
+  cursor: pointer;
+}
+.tk-message-item[data-item-index]:active {
+  background: #f6f8fb;
+}
+.tk-message-item.is-off {
+  opacity: .55;
+}
+.tk-message-item.is-off .tk-message-row-title {
+  color: #8a92a0;
+}
+.ns-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border-bottom: 1px solid #eef0f4;
+}
+.ns-info {
+  flex: 1;
+  min-width: 0;
+}
+.ns-name {
+  color: #20242a;
+  font-size: 15px;
+  font-weight: 700;
+}
+.ns-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 28px;
+}
+.ns-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+.ns-track {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 28px;
+  border-radius: 999px;
+  background: #d6dae2;
+  transition: background .2s;
+}
+.ns-track::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  transition: transform .25s;
+}
+.ns-switch input:checked + .ns-track {
+  background: #ef2d1f;
+}
+.ns-switch input:checked + .ns-track::before {
+  transform: translateX(18px);
+}
+
+.tk-news-search {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 12px 6px;
+  padding: 0 12px;
+  height: 36px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .04), inset 0 0 0 1px #e8ebf0;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.tk-news-search:focus-within {
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .04), inset 0 0 0 1.5px rgba(239, 45, 31, .55);
+}
+.tk-news-search-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #9aa1ab;
+  border-radius: 50%;
+}
+.tk-news-search-icon::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  bottom: -3px;
+  width: 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: #9aa1ab;
+  transform: rotate(45deg);
+}
+.tk-news-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  color: #1f2329;
+  font-family: inherit;
+  outline: none;
+}
+.tk-news-search-input::placeholder {
+  color: #b5bac3;
+}
+.tk-news-search-cancel {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #8b93a1;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  visibility: hidden;
+}
+.tk-news-search-count {
+  padding: 12px 16px 4px;
+  color: #8b93a1;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.tk-news-empty {
+  padding: 64px 16px;
+  text-align: center;
+  color: #a2aab6;
+  font-size: 13px;
+  letter-spacing: .2px;
+}
+.tk-notify-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 1500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0,0,0,.48);
+}
+.tk-notify-mask.active {
+  display: flex;
+}
+.tk-notify-dialog {
+  width: 100%;
+  max-width: 300px;
+  max-height: 82%;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgba(15,23,42,.24);
+  padding: 18px 18px 14px;
+}
+.tk-notify-dialog::-webkit-scrollbar { width: 0; }
+.tk-notify-title {
+  color: #272b31;
+  font-size: 17px;
+  font-weight: 800;
+  text-align: center;
+}
+.tk-notify-list {
+  margin-top: 8px;
+}
+.tk-notify-list .ns-row {
+  padding: 12px 4px;
+}
+.tk-notify-list .ns-row:last-child {
+  border-bottom: 0;
+}
+.tk-notify-done {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: #ef2d1f;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .tk-message-media {
   float: right;
   width: 84px;
@@ -4951,6 +5499,80 @@ body.chat-open{overflow:hidden}
   font-size: 13px;
   font-weight: 650;
   line-height: 1.35;
+}
+.os-page {
+  position: absolute;
+  inset: 0;
+  z-index: 1480;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f5f6f8;
+  transform: translateX(100%);
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+}
+.os-page.open { transform: translateX(0); }
+.os-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #f5f6f8;
+  padding-bottom: 40px;
+}
+.os-scroll::-webkit-scrollbar { width: 0; }
+.os-title {
+  padding: 20px 16px 0;
+  text-align: center;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  color: #1a2233;
+}
+.os-intro {
+  margin: 14px 12px 0;
+  padding: 15px 14px;
+  border: 1px solid #f2e5d8;
+  border-radius: 12px;
+  background: #fdf7f0;
+  color: #6b5333;
+}
+.os-intro p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  font-weight: 520;
+}
+.os-intro p + p { margin-top: 10px; }
+.os-card {
+  margin: 10px 12px 0;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #eef0f4;
+  border-radius: 12px;
+}
+.os-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 9px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #1a2233;
+}
+.os-card h3::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 4px;
+  height: 15px;
+  border-radius: 2px;
+  background: #e8413a;
+}
+.os-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #4a4742;
 }
 .smart-ai-card {
   margin: 14px 18px 0;
@@ -6104,7 +6726,6 @@ body.chat-open{overflow:hidden}
   .macro-dev-note { display: none !important; }
 }
 
-
 </style>
 </head>
 <body>
@@ -6130,7 +6751,7 @@ body.chat-open{overflow:hidden}
                 </div>
                 <div class="search" onclick="openChat()">🔍 <span class="accent">AI</span> 搜索</div>
                 <div class="top-action"><span class="icon"></span>排行榜</div>
-                <div class="top-action" onclick="openMessageCenter()"><span class="icon"></span>消息</div>
+                <div class="top-action" onclick="openMessageCenter()"><span class="msg-icon-wrap"><svg class="icon-msg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 6.5 L12 14.5 L21 6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="home-msg-badge" id="homeMsgBadge" style="display:none"></span></span>消息</div>
                 <div class="top-action"><span class="icon"></span>分享</div>
               </div>
             </header>
@@ -6144,11 +6765,9 @@ body.chat-open{overflow:hidden}
                 <div class="tool"><div class="tool-icon"></div><div class="tool-label">优股均线</div></div>
                 <div class="tool"><div class="tool-icon"></div><div class="tool-label">科技主线</div></div>
                 <div class="tool"><div class="tool-icon"></div><div class="tool-label">发现异动</div></div>
-                <div class="tool"><div class="tool-icon"></div><div class="tool-label">诊股示范</div></div>
-                <div class="tool"><div class="tool-icon"></div><div class="tool-label">傻瓜炒股</div></div>
-                <div class="tool"><div class="tool-icon"></div><div class="tool-label">范例操盘</div></div>
                 <div class="tool"><div class="tool-icon"></div><div class="tool-label">见基本面</div></div>
                 <div class="tool"><div class="tool-icon"></div><div class="tool-label">模拟操盘</div></div>
+                <div class="tool" onclick="openOsSystemPage()"><div class="tool-icon"></div><div class="tool-label">操作系统</div></div>
               </div>
 
               <div class="dual-cards">
@@ -6231,75 +6850,12 @@ body.chat-open{overflow:hidden}
                 </div>
               </article>
 
-              <article class="community-card">
+              <article class="home-news-card" id="homeNewsCard">
                 <div class="section-head">
-                  <div class="section-title">交流社区</div>
-                  <span class="more-link">更多&gt;</span>
+                  <div class="section-title">资讯</div>
+                  <button class="home-news-more" type="button" onclick="openHomeNewsList()">更多&gt;</button>
                 </div>
-                <div class="community-feed">
-                  <article class="community-post">
-                    <div class="community-post-head">
-                      <div class="avatar soft"></div>
-                      <div>
-                        <div class="community-name">助教-小客 <span class="badge">V</span></div>
-                        <div class="community-time">04/07 09:34</div>
-                      </div>
-                      <div class="more-dots">⋯</div>
-                    </div>
-                    <div class="community-post-body">
-                      今日大盘3200附近承压，关注AI算力和低空经济两条主线的轮动机会。宁德时代、比亚迪昨日放量，新能源链条短线可留意，注意控制仓位。
-                    </div>
-                    <div class="community-post-foot">
-                      <span>举报</span>
-                      <div class="community-post-actions">
-                        <span>回复 31</span>
-                        <span class="community-post-action like">👍 58</span>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="community-post">
-                    <div class="community-post-head">
-                      <div class="avatar"></div>
-                      <div>
-                        <div class="community-name">躺客研究员 <span class="badge">V</span></div>
-                        <div class="community-time">04/07 11:18</div>
-                      </div>
-                      <div class="more-dots">⋯</div>
-                    </div>
-                    <div class="community-post-body">
-                      半导体设备方向热度回升，北方华创、中微公司量价配合更强。若午后指数企稳，可优先看板块龙头的回踩承接，不追高，重节奏。
-                    </div>
-                    <div class="community-post-foot">
-                      <span>举报</span>
-                      <div class="community-post-actions">
-                        <span>回复 24</span>
-                        <span class="community-post-action like">👍 42</span>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="community-post">
-                    <div class="community-post-head">
-                      <div class="avatar sunset"></div>
-                      <div>
-                        <div class="community-name">盘前观察员 <span class="badge">V</span></div>
-                        <div class="community-time">04/07 13:06</div>
-                      </div>
-                      <div class="more-dots">⋯</div>
-                    </div>
-                    <div class="community-post-body">
-                      科技强度仍维持高位，AI异动筛股和K线捕手今天命中率不错。下午如果市场情绪继续修复，可以留意算力、液冷和光模块的强势分支。
-                    </div>
-                    <div class="community-post-foot">
-                      <span>举报</span>
-                      <div class="community-post-actions">
-                        <span>回复 19</span>
-                        <span class="community-post-action like">👍 37</span>
-                      </div>
-                    </div>
-                  </article>
-                </div>
+                <div class="home-news-feed" id="homeNewsFeed"></div>
               </article>
             </section>
 
@@ -6414,12 +6970,12 @@ body.chat-open{overflow:hidden}
 
                     三、利率观察
                     1. 定位与范围
-                    · 聚焦中国、美国两大央行的政策利率，界面顶部展示中国 / 美国 两张央行卡片，点击切换当前央行，默认选中美国。
+                    · 聚焦中国、美国两大央行的政策利率**（中国政策利率展示为央行隔夜逆回购操作利率）**，界面顶部展示中国 / 美国 两张央行卡片，点击切换当前央行，默认选中美国。
                     · 利率观察为单层界面：顶部央行卡片 + 当前央行详情内容（美国：市场隐含利率路径、SEP 点阵图；中国：货币政策委员会例会）+ AI 提问区（固定悬浮于底部导航栏上方）。
 
                     2. 央行卡片内容
-                    · 每张卡片包含：国家名（中国/美国）、现行利率、最近一次利率变动（单位为bp，下调为负，上调为正）、最近一次利率变动日期（当年显示 MM-DD，历史年份显示 YY-MM-DD）、下次会议日期（当年显示 MM-DD，将来年份显示 YY-MM-DD）。
-                    · 利率变动徽标（bp）的颜色语义：下调降息（对市场利好）为红色、上调加息（对市场利空）为绿色、不变为灰色。
+                    · 每张卡片包含：国家名（中国/美国）、现行利率、最近一次利率变动（单位为bp，下调为负，上调为正）、最近一次利率变动日期（当年显示 MM-DD，将来年份显示 YY-MM-DD）、下次会议日期（当年显示 MM-DD，将来年份显示 YY-MM-DD）。
+                    · **中国：政策利率展示为央行隔夜逆回购操作利率（同花顺 iFinD EDB「逆回购:隔夜:回购利率」，指标代码 M039392494，数据来源中国人民银行，日频，单位 %，历史起始 2026-11-02）。当前利率取最新有效利率；本次变动 =（最新有效利率 − 前一次有效利率）×100，单位 BP；上次调整日期向历史回溯，找到最近一次利率实际变化的日期；下次调息日期显示“待定”。当前接口自 2026-11-02 起共返回 35 条记录、全部为 1.25%，尚无调整记录，卡片当前展示为 1.25% / 0bp / 2026-11-02 / 下次待定。2026-11-02 为主要政策利率品种切换日，不得与切换前 7 天期逆回购的 1.40% 直接相减并标记为降息 15BP。**
 
                     3. 交互规则
                     · 点击卡片 → 切换当前央行，详情内容与 AI 提问区预填随之切换：
@@ -7171,6 +7727,62 @@ body.chat-open{overflow:hidden}
   </div>
 </div>
 
+<div class="os-page" id="osPage">
+  <div class="app-statusbar red">
+    <span>09:42</span>
+    <div class="app-statusbar-icons">
+      <span class="app-signal"></span>
+      <span class="app-wifi"><i></i></span>
+      <span class="app-battery"></span>
+    </div>
+  </div>
+  <div class="smart-pick-header">
+    <button class="smart-pick-back" type="button" aria-label="返回" onclick="closeOsSystemPage()"></button>
+    <div class="smart-pick-title">操作系统</div>
+    <div></div>
+  </div>
+  <div class="os-scroll">
+    <div class="os-title">躺客操作系统</div>
+    <div class="os-intro">
+      <p>躺客的定位是牛市趋势向上中的中长期持有——容错率较高；对于趋势向下中的短期反弹，不宜去追——容错率较低。</p>
+      <p>总结过往经验，制定一套适用于躺客的操作系统，含选股、布局、持有、换股、波段、避险、逃顶、空仓；要做到有所为有所不为——不吃全鱼。</p>
+    </div>
+
+    <div class="os-card">
+      <h3>选股</h3>
+      <p>牛市主线赛道，以“算法诊股”为基础并具有长远成长预期的个股。</p>
+    </div>
+    <div class="os-card">
+      <h3>布局</h3>
+      <p>牛市启动或还有足够长的牛市预期，右侧分批布局。</p>
+    </div>
+    <div class="os-card">
+      <h3>持有</h3>
+      <p>所持股还应有长远的成长预期，个股仓位的配置注意把握风险和收益的平衡，单只股持仓不超过25%。</p>
+    </div>
+    <div class="os-card">
+      <h3>换股</h3>
+      <p>没有了长远成长预期的——换股；股价走势难以把握的——换股；股价不知原因暴跌的——换股。</p>
+    </div>
+    <div class="os-card">
+      <h3>波段</h3>
+      <p>通常的箱体震荡，可适时进行波段操作——减仓、加回仓位，但不要因为个股的下跌进行补仓，从而破坏了原个股仓位的合理配置，除非有意要加大某个股的战略仓位。若判断会出现大的波动或遇中级调整，清仓观望。</p>
+    </div>
+    <div class="os-card">
+      <h3>避险</h3>
+      <p>上面的清仓观望就是避险；另外，大的相关事件发生，比如发生美伊战争，应尽早清仓避险；外围发生股灾，立即清仓避险；发生黑天鹅事件，立即清仓避险；没有发现重大事件而股市爆跌，及时清仓避险。</p>
+    </div>
+    <div class="os-card">
+      <h3>逃顶</h3>
+      <p>牛市开启约一年半，结合美联储要开始加息的预期，就要考虑适时逃顶，不一定逃在最高点，逃了就不能再进入。</p>
+    </div>
+    <div class="os-card">
+      <h3>空仓</h3>
+      <p>要习惯空仓，如以上所述清仓后空仓，不要被短期的反弹诱惑再进入，整个熊市都应空仓。</p>
+    </div>
+  </div>
+</div>
+
 <div class="tk-message-page" id="messagePage">
   <div class="app-statusbar red">
     <span>12:00</span>
@@ -7183,9 +7795,24 @@ body.chat-open{overflow:hidden}
   <div class="tk-message-header">
     <button class="tk-message-back" type="button" aria-label="返回" onclick="closeMessageCenter()"></button>
     <div class="tk-message-title" id="messagePageTitle">消息</div>
-    <button class="tk-message-read" id="messageReadBtn" type="button" onclick="markMessagePageRead()">一键已读</button>
+    <div class="tk-message-header-right" id="messageHeaderRight">
+      <button class="tk-message-header-btn" id="messageSettingBtn" type="button" onclick="openNotifySettingDialog()">设置</button>
+      <button class="tk-message-header-btn" id="messageReadBtn" type="button" onclick="markMessagePageRead()">一键已读</button>
+    </div>
+  </div>
+  <div class="tk-news-search" id="newsSearchBox">
+    <span class="tk-news-search-icon"></span>
+    <input class="tk-news-search-input" id="newsSearchInput" type="text" placeholder="搜索资讯" oninput="filterNews(this.value)">
+    <button class="tk-news-search-cancel" id="newsSearchCancel" type="button" onclick="clearNewsSearch()">取消</button>
   </div>
   <div class="tk-message-scroll" id="messagePageBody"></div>
+  <div class="tk-notify-mask" id="notifySettingDialog" role="dialog" aria-modal="true" aria-labelledby="notifySettingTitle" onclick="closeNotifySettingDialog(event)">
+    <div class="tk-notify-dialog" onclick="event.stopPropagation()">
+      <div class="tk-notify-title" id="notifySettingTitle">通知设置</div>
+      <div class="tk-notify-list" id="notifySettingBody"></div>
+      <button class="tk-notify-done" type="button" onclick="closeNotifySettingDialog()">完成</button>
+    </div>
+  </div>
 </div>
 
 <div class="smart-result-page" id="smartResultPage">
@@ -7893,8 +8520,6 @@ body.chat-open{overflow:hidden}
             </div><!-- /mc-wrap -->
           </div><!-- /mc-outer -->
 
-
-
           <!-- ④ 优先级分层消息推送 -->
           <div class="hh-section-title postmarket-title">盘后消息 04-22</div>
           <div class="pm-list">
@@ -8185,7 +8810,6 @@ body.chat-open{overflow:hidden}
   </div>
 </div>
 
-
 <!-- ══════════ 事件详情页 ══════════ -->
 <div class="detail-page" id="detailPage">
   <div class="app-statusbar red">
@@ -8450,8 +9074,6 @@ body.chat-open{overflow:hidden}
 
 </div>
 
-
-
       </div>
     </div>
   </div>
@@ -8479,7 +9101,6 @@ body.chat-open{overflow:hidden}
     <div class="settings-btns"><button class="btn-cancel" onclick="closeSettings()">取消</button><button class="btn-save" onclick="saveSettings()">保存设置</button></div>
   </div>
 </div>
-
 
 <script>
 // ── AI avatar image (base64 embedded) ──
@@ -9077,85 +9698,96 @@ function returnToConversationHome(el){
 
 const MESSAGE_CATEGORIES = [
   {
-    id:'pick',
-    title:'优选股通知',
-    preview:'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-    time:'2025/08/10 12:59',
+    id:'watchlist',
+    title:'自选股通知',
+    preview:'自选股发布财报/预报/快报，或收盘涨幅首次达标时提醒',
+    time:'8:30 / 收盘后',
+    latestTime:'2026-12-14', latestMsg:'您自选股里的 XXXX 今日涨幅为 XX.XX%，请及时关注。',
     items:[
-      {text:'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX', time:'2025/08/24 12:59', unread:true},
-      {text:'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX', time:'2024/08/24 12:59'},
-      {text:'优选股变动提醒：\n调入：\n股票名称(代码)，股票名称2(代码)，股票名称3(代码)\n调出：\n股票名称(代码)，原因：XXXXXXXXXXXXXXXX\n股票名称1(代码)，原因：XXXXXXXXXXXXXXXX', time:'2024/07/24 12:59'},
-      {text:'优选股变动提醒：\n调入：\n股票名称(代码)，股票名称2(代码)', time:'2024/04/24 12:59'}
+      {when:'自选股公布最新财报、预报或快报', msg:'您的自选股XXXX公布了最新财报/预报/快报。', jump:'「自选」界面', time:'MM-DD HH:MM'},
+      {when:'自选股收盘后首次涨幅达标：沪深主板≥5%、创业板/科创板≥10%、北交所≥15%', msg:'您自选股里的 XXXX 今日涨幅为 XX.XX%，请及时关注。', jump:'「自选」界面', time:'MM-DD HH:MM', unread:true}
+    ]
+  },
+  {
+    id:'simu',
+    title:'模拟操盘通知',
+    preview:'持仓财报、颁奖与排行、持仓涨幅、持仓不达标、未登录',
+    time:'多时段推送',
+    latestTime:'2026-12-14', latestMsg:'当前总排行榜第一名累计收益率达到XX.XX%，您的累计收益率为XX.XX%，请及时查看',
+    items:[
+      {sec:'持仓财报'},
+      {when:'模拟操盘持仓股公布最新财报、预报或快报（自选股已通知的不再重复）', msg:'您模拟操盘持仓股XXXX公布了最新财报/预报/快报。', jump:'「持仓」界面', time:'MM-DD HH:MM', unread:true},
+
+      {sec:'颁奖与排行'},
+      {title:'模拟操盘赛颁奖通知', when:'排行榜颁奖期间', msg:'模拟操盘赛的获奖名单已公布，请及时查看。', jump:'「模拟操盘-获奖名单」', time:'MM-DD HH:MM'},
+      {title:'模拟操盘赛当前总排行变动', when:'每天更新收盘数据后面向所有用户', msg:'当前总排行榜第一名累计收益率达到XX.XX%，您的累计收益率为XX.XX%，请及时查看。', jump:'「排行榜」', time:'MM-DD HH:MM', unread:true},
+      {title:'模拟操盘赛半年榜 / 一年榜通知', when:'半年榜、一年榜前 10 名', msg:'恭喜您获得第 N 名，区间收益率为 XX.XX%，请及时查看。', jump:'对应榜单界面', time:'MM-DD HH:MM', unread:true},
+
+      {sec:'上区间榜倒计时'},
+      {title:'非会员试操盘上区间排行榜倒计时通知', when:'距上区间排行榜结束剩 7 个自然日起', msg:'您试操盘上区间排行榜的时间还剩 n 天，请及时开通会员拿大奖。', time:'MM-DD HH:MM'},
+
+      {sec:'持仓涨幅'},
+      {title:'躺客模拟操盘赛持仓股通知', when:'持仓股收盘后首次涨幅达标：沪深主板≥5%、创业板/科创板≥10%、北交所≥15%', msg:'您模拟持仓的 XXXX 今日涨幅为 XX.XX%，请及时关注。', jump:'「持仓」界面', time:'YYYY-MM-DD HH:MM', unread:true},
+
+      {sec:'持仓数量不达标'},
+      {note:'推送对象：每轮上「半年/一年/三年/五年/十年排行」榜单的用户，标题统一「躺客模拟操盘赛通知」。'},
+      {title:'躺客模拟操盘赛通知', when:'第 1、5 个交易日', msg:'你的模拟操盘持仓数量当前未在5-10只内，影响上榜资格，建议及时调整持仓。', jump:'「规则」界面', time:'MM-DD HH:MM'},
+      {title:'躺客模拟操盘赛通知', when:'第 10 个交易日', msg:'你已连续10个交易日未满足模拟操盘持仓5-10只规则，若连续20个交易日不达标，将无法参与半年及以上长期榜单排行。', jump:'「规则」界面', time:'MM-DD HH:MM'},
+      {title:'躺客模拟操盘赛通知', when:'第 15 个交易日', msg:'距离长期榜单资格失效还剩5个交易日，请将模拟持仓调整至5-10只，守住你的榜单排名资格。', jump:'「规则」界面', time:'MM-DD HH:MM'},
+      {title:'躺客模拟操盘赛通知', when:'第 19 个交易日', msg:'你的模拟持仓若明天盘中仍未调整至5-10只，将被移出半年及以上长期榜单。', jump:'「规则」界面', time:'MM-DD HH:MM'},
+      {title:'躺客模拟操盘赛通知', when:'第 20 个交易日', msg:'因连续20个交易日持仓数量未达标，你已暂时移出半年及以上长期榜单。调整持仓至5-10只后，可继续参与后续排行。', jump:'「规则」界面', time:'MM-DD HH:MM', unread:true},
+
+      {sec:'未登录提醒'},
+      {note:'推送对象：每轮上各榜单的用户，标题统一「躺客模拟操盘赛通知」。'},
+      {title:'躺客模拟操盘赛通知', when:'5 天未登录', msg:'你已经有5天没有查看模拟操盘了。当前排名仍在累计中，快来看看你的排名吧。', jump:'模拟操盘赛主界面', time:'MM-DD HH:MM'},
+      {title:'躺客模拟操盘赛通知', when:'15 天未登录', msg:'你已经有15天没有查看模拟操盘了。当前排名仍在累计中，快来看看你的排名吧。', jump:'模拟操盘赛主界面', time:'MM-DD HH:MM'},
+      {title:'躺客模拟操盘赛通知', when:'30 天未登录', msg:'你已经有30天没有查看模拟操盘了。当前排名仍在累计中，快来看看你的排名吧。', jump:'模拟操盘赛主界面', time:'MM-DD HH:MM'},
+      {title:'躺客模拟操盘赛通知', when:'60 天未登录', msg:'你已60天未登录躺客，若超过90天未登录，将无法继续参与半年及以上长期榜单排行。', time:'MM-DD HH:MM'},
+      {title:'躺客模拟操盘赛通知', when:'85 天未登录', msg:'长期榜单资格提醒：你已85天未登录，距离90天限制仅剩5天。登录一次即可保持榜单参与资格。', time:'MM-DD HH:MM'},
+      {title:'躺客模拟操盘赛通知', when:'89 天未登录', msg:'最后1天提醒：明天若仍未登录躺客，你将被移出半年及以上长期榜单排行。', time:'MM-DD HH:MM', unread:true}
+    ]
+  },
+  {
+    id:'ma-stock',
+    title:'均线优股通知',
+    preview:'【均线优股】今日调入/调出提示',
+    time:'调入/调出时',
+    latestTime:'2026-12-13', latestMsg:'「均线优股」今日调入/调出有更新，请及时查看。',
+    items:[
+      {when:'「均线优股」今日调入', msg:'今日调入股票名称1(代码1)、股票名称2(代码2)、股票名称3(代码3)、股票名称4(代码4)。', jump:'对应界面 / 「入会」', time:'MM-DD HH:MM', unread:true},
+      {when:'「均线优股」今日调出', msg:'今日调出股票名称1(代码1)', jump:'对应界面 / 「入会」', time:'MM-DD HH:MM'}
     ]
   },
   {
     id:'dividend',
     title:'优息股通知',
-    preview:'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-    time:'2025/07/24 12:59',
+    preview:'【优息股】今日调入/调出提示',
+    time:'调入/调出时',
+    latestTime:'2026-12-13', latestMsg:'「优息股」今日调入/调出有更新，请及时查看。',
     items:[
-      {text:'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX', time:'2025/08/24 12:59', unread:true},
-      {text:'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX', time:'2024/08/24 12:59'},
-      {text:'优息股变动提醒：\n调入：\n股票名称(代码)，股票名称2(代码)，股票名称3(代码)\n调出：\n股票名称(代码)，原因：XXXXXXXXXXXXXXXX\n股票名称1(代码)，原因：XXXXXXXXXXXXXXXX', time:'2024/07/24 12:59'},
-      {text:'优息股变动提醒：\n调出：\n股票名称(代码)，原因：XXXXXXXXXXXXXXXX\n股票名称2(代码)，原因：XXXXXXXXXXXXXXXX', time:'2024/05/24 12:59'}
+      {when:'「优息股」今日调出', msg:'今日调出股票名称1(代码1)、股票名称2(代码2)、股票名称3(代码3)。', jump:'对应界面 / 「入会」', time:'MM-DD HH:MM', unread:true},
+      {when:'「优息股」今日调入', msg:'今日调入股票名称1(代码1)、股票名称2(代码2)、股票名称3(代码3)、股票名称4(代码4)。', jump:'对应界面 / 「入会」', time:'MM-DD HH:MM'},
+      {when:'「优息股」今日调出（无权限）', msg:'今日调出****(****)', jump:'对应界面 / 「入会」', time:'MM-DD HH:MM'}
     ]
   },
   {
-    id:'simulate',
-    title:'模拟操盘通知',
-    badge:'10',
-    preview:'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-    time:'2025/06/24 12:59',
+    id:'version',
+    title:'版本更新通知',
+    preview:'新版本上线时向未更新用户推送升级提示',
+    time:'上线后前三天',
+    latestTime:'2026-12-12', latestMsg:'躺客 X.X.X 新版本已上线，登录查看升级内容。',
     items:[
-      {text:'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX', time:'2025/08/24 12:59', unread:true},
-      {text:'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX', time:'2024/08/24 12:59'},
-      {text:'您模拟操盘持仓的股票名称(代码)公布了XXXX年一季报/中报/三季报/年报。', time:'2024/07/24 12:59'},
-      {text:'您模拟操盘持仓的股票名称(代码)公布了XXXX年一季报/中报/三季报/年报的预报。', time:'2024/06/24 12:59'},
-      {text:'您模拟操盘持仓的股票名称(代码)公布了XXXX年一季报/中报/三季报/年报的快报。', time:'2024/02/24 12:59'},
-      {text:'恭喜您进入了模拟操盘当前总排行/半年排行/一年排行/三年排行/五年排行/十年排行的前10名！', time:'2024/02/24 12:59'},
-      {text:'您已从模拟操盘当前总排行/半年排行/一年排行/三年排行/五年排行/十年排行/十年排行的前10名掉出。', time:'2024/01/24 12:59'},
-      {text:'您模拟操盘持仓的股票名称(代码)当前被溢估/低估30%。', time:'2024/01/24 12:59'}
+      {title:'躺客 X.X.X 新版本上线', when:'新版本上线后的前三天，推送给非最新版本用户', msg:'升级内容有：（每次版本更新的功能内容，按强制升级提示内容展示），请升级查看详情。', time:'MM-DD HH:MM', unread:true}
     ]
   },
   {
-    id:'video',
-    title:'视频更新通知',
-    preview:'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-    time:'2025/03/24 12:59',
+    id:'member',
+    title:'会员到期通知',
+    preview:'年费/读书会会员到期前逐日续费提醒',
+    time:'MM-DD HH:MM',
+    latestTime:'2026-12-14', latestMsg:'您的读书会会员将于 XXXX.XX.XX 到期，请及时续费。',
     items:[
-      {text:'【视频类型名称，如：诊股示范】更新视频了，快来看！', time:'2024/07/24 12:59', unread:true}
-    ]
-  },
-  {
-    id:'sample',
-    title:'范例通知',
-    preview:'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-    time:'2025/01/24 12:59',
-    items:[
-      {text:'【价投范例】调入股票股票名称(代码)。', time:'2024/07/24 12:59', unread:true},
-      {text:'【价投范例】股票名称(代码)躺客研究更新了，快来看！', time:'2024/07/24 12:59'},
-      {text:'【价投范例】调出股票****(****)。', time:'2024/07/24 12:59', unread:true}
-    ]
-  },
-  {
-    id:'reward',
-    title:'奖励通知',
-    preview:'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-    time:'2024/12/24 12:59',
-    items:[
-      {text:'您有金豆奖励到账，快来看！', time:'2024/07/24 12:59', unread:true, reward:true},
-      {text:'您邀请的躺客昵称(躺客ID)已绑定成功。', time:'2024/07/24 11:59', unread:true}
-    ]
-  },
-  {
-    id:'operation',
-    title:'通知',
-    preview:'站内运营通知最新内容的标题',
-    time:'2024/12/24 12:59',
-    items:[
-      {text:'运营通知标题', time:'2024/07/24 12:59', unread:true},
-      {text:'运营通知标题', time:'2024/07/24 12:59', unread:true, media:true},
-      {text:'站内运营通知标题\n站内运营通知副标', time:'2024/12/24 12:59'}
+      {title:'躺客读书会会员到期通知', when:'年费会员及读书会会员到期前 15 个自然日', msg:'您的读书会会员将于 XXXX.XX.XX 到期，请及时续费。', time:'MM-DD HH:MM', unread:true}
     ]
   }
 ];
@@ -9187,6 +9819,20 @@ function openSmartPickPage(){
 
 function closeSmartPickPage(){
   const page=document.getElementById('smartPickPage');
+  if(!page) return;
+  page.classList.remove('open');
+  page.setAttribute('aria-hidden','true');
+}
+
+function openOsSystemPage(){
+  const page=document.getElementById('osPage');
+  if(!page) return;
+  page.classList.add('open');
+  page.setAttribute('aria-hidden','false');
+}
+
+function closeOsSystemPage(){
+  const page=document.getElementById('osPage');
   if(!page) return;
   page.classList.remove('open');
   page.setAttribute('aria-hidden','true');
@@ -9390,12 +10036,30 @@ function applySmartOptimize(){ const method=getActiveSmartMethodKey(),panel=docu
 function undoSmartOptimize(){ if(!smartOptimizeState.previous)return; const previous=smartOptimizeState.previous,panel=document.querySelector('[data-smart-panel="'+previous.method+'"]'); if(panel)panel.querySelectorAll('.smart-value').forEach(function(value,index){value.textContent=previous.values[index]||value.textContent;}); smartOptimizeState.previous=null; const status=document.getElementById('smartOptimizeStatus'); if(status)status.classList.remove('visible'); }
 function resetSmartPickDefaults(){ const method=getActiveSmartMethodKey(),panel=document.querySelector('.smart-panel.active'),values=SMART_PICK_DEFAULTS[method]||[]; if(panel)panel.querySelectorAll('.smart-value').forEach(function(value,index){value.textContent=values[index]||value.textContent;}); smartOptimizeState.previous=null; const status=document.getElementById('smartOptimizeStatus'); if(status)status.classList.remove('visible'); }
 
+function countUnreadMessages(){
+  return MESSAGE_CATEGORIES.reduce(function(sum, cat){
+    if(cat.enabled===false) return sum;
+    return sum + (cat.items||[]).filter(function(i){ return i.unread && !i.sec && !i.note; }).length;
+  }, 0);
+}
+
+function updateHomeMsgBadge(){
+  const badge=document.getElementById('homeMsgBadge');
+  if(!badge) return;
+  const n=countUnreadMessages();
+  badge.style.display = (n>0) ? 'inline-block' : 'none';
+  badge.textContent = (n>99) ? '99+' : String(n);
+}
+
+document.addEventListener('DOMContentLoaded', updateHomeMsgBadge);
+
 function openMessageCenter(){
   const page=document.getElementById('messagePage');
   if(!page) return;
   messageViewStack=[];
   messageCurrentView={type:'main'};
-  renderMessageMain();
+  page.classList.remove('news-view');
+  switchMessageTab('notice');
   page.classList.add('open');
 }
 
@@ -9404,18 +10068,65 @@ function closeMessageCenter(){
   if(!page) return;
   if(messageViewStack.length){
     const previous=messageViewStack.pop();
-    if(previous.type==='main') renderMessageMain(false);
-    if(previous.type==='detail') renderMessageDetail(previous.id, false);
+    if(previous.type==='newsDetail'){ renderNewsMain(); return; }
+    if(previous.type==='newsList'){ renderNewsMain(); return; }
+    if(previous.type==='main'){ renderMessageMain(false); return; }
+    if(previous.type==='detail'){ renderMessageDetail(previous.id, false); return; }
     return;
   }
+  page.classList.remove('news-view');
   page.classList.remove('open');
 }
 
-function setMessageHeader(title, showRead){
+function switchMessageTab(tab){
+  document.querySelectorAll('#messageTabs .tk-message-tab').forEach(function(btn){
+    const on=btn.getAttribute('data-msg-tab')===tab;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const input=document.getElementById('newsSearchInput');
+  if(input) input.value='';
+  if(tab==='news') renderNewsMain();
+  else renderMessageMain();
+}
+
+let messageHeaderMode='read';
+
+// mode: 'read' 显示"一键已读" | 'hidden' 隐藏 | 'news' 显示"搜索"(资讯页，按截图)
+function setMessageHeader(title, showRead, mode){
   const titleEl=document.getElementById('messagePageTitle');
-  const readBtn=document.getElementById('messageReadBtn');
+  const rightBox=document.getElementById('messageHeaderRight');
+  const searchBox=document.getElementById('newsSearchBox');
+  const body=document.getElementById('messagePageBody');
+  messageHeaderMode = mode || (showRead ? 'read' : 'hidden');
   if(titleEl) titleEl.textContent=title;
-  if(readBtn) readBtn.style.visibility=showRead ? 'visible' : 'hidden';
+  if(rightBox) rightBox.style.visibility = (messageHeaderMode==='read') ? 'visible' : 'hidden';
+  if(searchBox) searchBox.style.display = (messageHeaderMode==='news') ? 'flex' : 'none';
+  if(body) body.classList.toggle('is-news', messageHeaderMode==='news');
+}
+
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+// 列表时间相对规则：今日 -> "今日 · MM-DD HH:MM"；同年 -> "MM-DD HH:MM"；跨年 -> "YYYY-MM-DD HH:MM"；无时分则去掉 HH:MM
+function formatListTime(ts){
+  if(!ts) return '';
+  const s = String(ts).trim();
+  const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/);
+  if(!m) return s;   // 非具体日期的代号/文案原样返回
+  const y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+  const hasTime = (m[4] !== undefined && m[5] !== undefined);
+  const now = new Date();
+  const ty = now.getFullYear(), tmo = now.getMonth() + 1, td = now.getDate();
+  let base;
+  if(y === ty && mo === tmo && d === td){
+    base = '今日 · ' + pad2(mo) + '-' + pad2(d);
+  } else if(y === ty){
+    base = pad2(mo) + '-' + pad2(d);
+  } else {
+    base = String(y) + '-' + pad2(mo) + '-' + pad2(d);
+  }
+  if(hasTime) base += ' ' + pad2(parseInt(m[4], 10)) + ':' + pad2(parseInt(m[5], 10));
+  return base;
 }
 
 function renderMessageMain(pushState){
@@ -9425,12 +10136,14 @@ function renderMessageMain(pushState){
   messageCurrentView={type:'main'};
   setMessageHeader('消息', true);
   body.innerHTML=MESSAGE_CATEGORIES.map(function(item){
-    const badge=item.badge ? '<span class="tk-message-badge">' + item.badge + '</span>' : '';
-    return '<section class="tk-message-item">'
+    const off=item.enabled===false;
+    const unread=(item.items||[]).filter(function(i){ return i.unread && !i.sec && !i.note; }).length;
+    const badge=(!off && unread) ? '<span class="tk-message-badge">' + unread + '</span>' : '';
+    return '<section class="tk-message-item'+(off?' is-off':'')+'">'
       + '<div class="tk-message-row-title">' + item.title + badge + '</div>'
-      + '<div class="tk-message-preview">' + item.preview + '</div>'
       + '<div class="tk-message-foot">'
-      + '<span class="tk-message-time">' + item.time + '</span>'
+      + '<span class="tk-message-time">' + formatListTime(item.latestTime || item.time) + '</span>'
+      + '<span class="tk-message-latest">' + (item.latestMsg || '') + '</span>'
       + '<button class="tk-message-link" type="button" onclick="renderMessageDetail(&quot;' + item.id + '&quot;, true)">查看详情&gt;&gt;</button>'
       + '</div>'
       + '</section>';
@@ -9444,20 +10157,61 @@ function renderMessageDetail(id, pushState){
   if(pushState) messageViewStack.push(messageCurrentView);
   messageCurrentView={type:'detail',id:id};
   setMessageHeader(category.title, true);
+  body.setAttribute('data-cat-id', category.id);
   body.innerHTML=category.items.map(function(item, index){
-    const media=item.media ? '<span class="tk-message-media">▧</span>' : '';
-    const link=item.reward
-      ? '<button class="tk-message-link" type="button" onclick="renderRewardClaim(true)">查看详情&gt;&gt;</button>'
-      : '<button class="tk-message-link" type="button">查看详情&gt;&gt;</button>';
-    return '<section class="tk-message-item ' + (item.unread ? 'with-dot' : '') + '">'
-      + media
-      + '<div class="tk-message-detail-text">' + item.text + '</div>'
-      + '<div class="tk-message-foot">'
-      + '<span class="tk-message-time">' + item.time + '</span>'
-      + link
-      + '</div>'
-      + '</section>';
-  }).join('');
+        if(item.sec || item.note) return '';
+        return '<section class="tk-message-item'+(item.unread?' with-dot':'')+'" data-item-index="'+index+'" onclick="toggleMessageItemRead('+index+')">'
+          + (item.title ? '<div class="tk-rule-title">'+item.title+'</div>' : '')
+          + (item.msg   ? '<div class="tk-rule-msg">'+item.msg+'</div>' : '')
+          + (item.time  ? '<div class="tk-rule-time">'+item.time+'</div>' : '')
+          + (item.jump  ? '<div class="tk-rule-link">查看详情&gt;&gt;</div>' : '')
+          + '</section>';
+      }).join('');
+}
+
+function toggleMessageItemRead(index){
+  const body=document.getElementById('messagePageBody');
+  if(!body) return;
+  const category=getMessageCategory(body.getAttribute('data-cat-id'));
+  if(!category) return;
+  const item=category.items[index];
+  if(!item || item.sec || item.note || !item.unread) return;
+  item.unread=false;
+  const card=body.querySelector('[data-item-index="'+index+'"]');
+  if(card) card.classList.remove('with-dot');
+  updateHomeMsgBadge();
+}
+
+function openNotifySettingDialog(){
+  buildNotifySettingBody();
+  const dialog=document.getElementById('notifySettingDialog');
+  if(dialog) dialog.classList.add('active');
+}
+
+function closeNotifySettingDialog(event){
+  if(event && event.target && event.currentTarget && event.target!==event.currentTarget) return;
+  const dialog=document.getElementById('notifySettingDialog');
+  if(!dialog) return;
+  dialog.classList.remove('active');
+  renderMessageMain(false);
+}
+
+function buildNotifySettingBody(){
+  const body=document.getElementById('notifySettingBody');
+  if(!body) return;
+  body.innerHTML=MESSAGE_CATEGORIES.map(function(cat, idx){
+        return '<div class="ns-row">'
+          + '<div class="ns-info"><div class="ns-name">'+cat.title+'</div></div>'
+          + '<label class="ns-switch"><input type="checkbox"'+(cat.enabled!==false?' checked':'')+' onchange="toggleNotifyEnabledByIndex('+idx+', this.checked)"><span class="ns-track"></span></label>'
+          + '</div>';
+      }).join('');
+}
+
+function toggleNotifyEnabledByIndex(idx, checked){
+  const cat=MESSAGE_CATEGORIES[idx];
+  if(!cat) return;
+  cat.enabled=checked;
+  updateHomeMsgBadge();
 }
 
 function renderRewardClaim(pushState){
@@ -9477,11 +10231,246 @@ function renderRewardClaim(pushState){
 }
 
 function markMessagePageRead(){
+  MESSAGE_CATEGORIES.forEach(function(cat){
+    (cat.items||[]).forEach(function(it){ it.unread=false; });
+  });
+  updateHomeMsgBadge();
   const body=document.getElementById('messagePageBody');
   if(!body) return;
   body.querySelectorAll('.tk-message-badge').forEach(function(item){ item.remove(); });
   body.querySelectorAll('.with-dot').forEach(function(item){ item.classList.remove('with-dot'); });
 }
+
+/* ── 资讯 Tab（原型示例数据，来源与图片一致） ── */
+const NEWS_ITEMS=[
+  {
+    id:'n1',
+    title:'恒为科技：超节点业务仍处客户验证阶段',
+    summary:'恒为科技在互动平台表示，超节点相关业务目前仍处于客户验证阶段，商业化节奏视验证进展而定。',
+    src:'证券时报', time:'8分钟前', comment:12, like:46,
+    body:['恒为科技在互动平台回复投资者提问时表示，公司超节点相关业务目前仍处于客户验证阶段，尚未形成规模化收入。','公司同时提示，相关业务存在技术与市场不确定性，后续商业化节奏将取决于客户验证进展与订单落地情况。']
+  },
+  {
+    id:'n2',
+    title:'外交部：中方愿为建立无核武器世界作出不懈努力',
+    summary:'12月8日，据央视新闻，外交部发言人毛宁主持例行记者会。有记者就军控与裁军问题提问。',
+    src:'央视新闻', time:'12分钟前', comment:86, like:512,
+    body:['12月8日，据央视新闻，外交部发言人毛宁主持例行记者会。','毛宁表示，中方愿同国际社会一道，为建立无核武器世界作出不懈努力，推动构建人类命运共同体。']
+  },
+  {
+    id:'n3',
+    title:'前11个月我国货物贸易总额超去年全年 进出口连续8个月双位数增长',
+    summary:'12月8日，海关总署发布最新数据，今年前11个月，我国货物贸易进出口总额超去年全年，连续8个月双位数增长。',
+    src:'海关总署', time:'20分钟前', comment:203, like:1108,
+    body:['12月8日，海关总署发布最新数据，今年前11个月我国货物贸易进出口总额已超过去年全年。','数据显示，进出口连续8个月保持双位数增长，外贸运行稳中有进，结构持续优化。']
+  },
+  {
+    id:'n4',
+    title:'人社部等16部门印发通知 部署开展服务业发展促就业行动',
+    summary:'日前，人力资源社会保障部等16部门印发《关于开展服务业发展促就业行动的通知》。',
+    src:'人民财讯', time:'26分钟前', comment:64, like:358,
+    body:['人民财讯12月8日电，日前，人力资源社会保障部等16部门印发《关于开展服务业发展促就业行动的通知》。','通知从促进供需对接、强化技能培训等方面提出具体举措，进一步发挥服务业吸纳就业的容量优势。']
+  },
+  {
+    id:'n5',
+    title:'2026两岸企业家峰会年会召开 王沪宁致信祝贺',
+    summary:'新华社厦门12月8日电，2026两岸企业家峰会年会8日在厦门市举行。',
+    src:'新华社厦门', time:'26分钟前', comment:48, like:296,
+    body:['新华社厦门12月8日电，2026两岸企业家峰会年会8日在厦门市举行。','王沪宁致信祝贺，希望两岸企业家把握机遇、深化合作，共同促进两岸融合发展。']
+  },
+  {
+    id:'n6',
+    title:'台积电提出数据中心“全光化” CPO正式迎来2026产业化',
+    summary:'在5月14日举行的台积电2026年技术研讨会上，台积电提出数据中心“全光化”路线图，CPO正式迎来2026产业化元年。',
+    src:'财联社', time:'05-15 09:11', comment:175, like:932,
+    body:['在5月14日举行的台积电2026年技术研讨会上，台积电提出数据中心“全光化”（All-Optical）愿景，CPO（共封装光学）正式迎来2026产业化元年。','业内认为，随着AI算力需求持续扩张，光互连渗透率有望快速提升，头部光模块与封装厂商将率先受益。']
+  },
+  {
+    id:'n7',
+    title:'炒股赚一个亿：“躺客”创建人无问的价值投资之路',
+    summary:'搜狐资讯报道：无问2000年初始入股海，用价值投资方法完成从十倍股到百倍股的跨越。',
+    src:'搜狐资讯', time:'2025-07-20 08:33', comment:429, like:2310,
+    body:['搜狐资讯报道，躺客创建人无问2000年初始入股市，二十余年间坚持以价值投资为核心的方法论。','从挖掘成长股到创建“算法诊股”等专业工具，无问表示：“赚一个亿不是终点，把方法论沉淀成产品才是留得住的财富。”']
+  },
+  {
+    id:'n8',
+    title:'164%收益率逆风翻盘，机器人赛道+专业工具是制胜关键',
+    summary:'大家好，我是才哥，很惊喜能获得躺客·智能选股大赛的冠军，复盘我的164%收益之路。',
+    src:'躺客故事', time:'2025-07-20 08:19', comment:318, like:1856,
+    body:['大家好，我是才哥，很惊喜能获得躺客“智能选股”大赛的冠军，本期收益率为164%。','复盘来看，抓准机器人赛道主线的同时，借助躺客的专业选股工具做右侧交易，是本次逆风翻盘的关键。']
+  }
+];
+
+function renderNewsMain(){
+  const body=document.getElementById('messagePageBody');
+  if(!body) return;
+  setMessageHeader('资讯', false, 'news');
+  const byId={};
+  NEWS_ITEMS.forEach(function(item){ byId[item.id]=item; });
+
+  // 一行资讯：rank>0 带红色序号角标；thumb 非空带右侧配图（= 截图精选区样式）
+  function newsRow(item, rank, thumb){
+    return '<article class="tk-news-row'+(thumb?' has-thumb':'')+'" onclick="renderNewsDetail(\''+item.id+'\', true)">'
+      + '<h3 class="tk-news-row-title">'
+      + (rank ? '<i class="tk-news-rank">'+rank+'</i>' : '')
+      + '<span class="tk-news-row-title-text">'+item.title+'</span></h3>'
+      + '<p class="tk-news-row-summary">'+item.summary+'</p>'
+      + '<div class="tk-news-row-meta"><span>'+item.time+'</span>'
+      + '<span class="stats"><span>'+item.comment+' 评论</span><span>'+item.like+' 点赞</span></span></div>'
+      + (thumb ? '<div class="tk-news-thumb '+thumb+'"></div>' : '')
+      + '</article>';
+  }
+
+  // 精选热榜（截图 1/2 顶部三条：红色序号 + 右侧配图）
+  const featured=[
+    {id:'n6', rank:1, thumb:'t1'},
+    {id:'n7', rank:2, thumb:'t2'},
+    {id:'n8', rank:3, thumb:'t3'}
+  ].map(function(o){ return newsRow(byId[o.id], o.rank, o.thumb); });
+
+  // 最新资讯（截图 3 样式：纯文字行，无角标、无配图）
+  const latest=['n1','n2','n3','n4','n5'].map(function(id){ return newsRow(byId[id], 0, ''); });
+
+  // 每日收评 | 公告精选：与首页同款的两张浅灰卡，双卡并排、同高对齐
+  const focus='<div class="tk-news-focus">'
+    + '<div class="home-news-focus">'
+    + '<div class="home-news-focus-card">'
+    + '<div class="home-news-focus-top"><span class="home-news-focus-tag">每日收评</span>'
+    + '<span class="home-news-focus-meta">01-24 14:58</span></div>'
+    + '<div class="home-news-idx-row"><span>上证指数</span><b class="up">1.08%</b></div>'
+    + '<div class="home-news-idx-row"><span>深证成指</span><b class="up">1.59%</b></div>'
+    + '<div class="home-news-focus-title">收评：三大指数均涨超1% 全市场超百股涨停</div>'
+    + '</div>'
+    + '<div class="home-news-focus-card">'
+    + '<div class="home-news-focus-top"><span class="home-news-focus-tag">公告精选</span>'
+    + '<span class="home-news-focus-meta">8分钟前</span></div>'
+    + '<div class="home-news-stock"><span class="home-news-stock-name">恒为科技</span></div>'
+    + '<div class="home-news-focus-title">超节点业务仍处客户验证阶段</div>'
+    + '</div>'
+    + '</div>'
+    + '</div>';
+
+  body.innerHTML = '<div class="home-news-group-title">精选热榜</div>'
+    + featured.join('')
+    + focus
+    + '<div class="home-news-group-title">最新资讯</div>'
+    + latest.join('');
+}
+
+function renderNewsDetail(id, pushState){
+  const item=NEWS_ITEMS.find(function(x){ return x.id===id; });
+  const body=document.getElementById('messagePageBody');
+  if(!item || !body) return;
+  if(pushState) messageViewStack.push(messageCurrentView);
+  messageCurrentView={type:'newsDetail', id:id};
+  setMessageHeader('资讯', false);
+  const paras=item.body.map(function(p){ return '<p>'+p+'</p>'; }).join('');
+  body.innerHTML='<div class="tk-news-detail">'
+    + '<div class="tk-news-detail-title">'+item.title+'</div>'
+    + '<div class="tk-news-detail-meta"><span>'+item.src+'</span><span>'+item.time+'</span></div>'
+    + '<div class="tk-news-detail-body">'+paras+'</div>'
+    + '<div class="tk-news-detail-foot"><span>评论 '+item.comment+'</span><span>点赞 '+item.like+'</span></div>'
+    + '</div>';
+}
+
+function filterNews(query){
+  const q=(query||'').trim().toLowerCase();
+  const body=document.getElementById('messagePageBody');
+  const cancel=document.getElementById('newsSearchCancel');
+  if(!body) return;
+  if(cancel) cancel.style.visibility = q ? 'visible' : 'hidden';
+  if(!q){ renderNewsMain(); return; }
+  const hits=NEWS_ITEMS.filter(function(item){
+    return (item.title+' '+item.summary+' '+item.src).toLowerCase().indexOf(q)>=0;
+  });
+  body.innerHTML = hits.length
+    ? '<div class="tk-news-search-count">共 '+hits.length+' 条相关资讯</div>'
+      + hits.map(function(item){
+          return '<article class="tk-news-row" onclick="renderNewsDetail(\''+item.id+'\', true)">'
+            + '<h3 class="tk-news-row-title"><span class="tk-news-row-title-text">'+item.title+'</span></h3>'
+            + '<p class="tk-news-row-summary">'+item.summary+'</p>'
+            + '<div class="tk-news-row-meta"><span>'+item.time+'</span>'
+            + '<span class="stats"><span>'+item.comment+' 评论</span><span>'+item.like+' 点赞</span></span></div>'
+            + '</article>';
+        }).join('')
+    : '<div class="tk-news-empty">未找到相关资讯</div>';
+}
+
+function clearNewsSearch(){
+  const input=document.getElementById('newsSearchInput');
+  if(input) input.value='';
+  filterNews('');
+}
+
+/* ── 首页资讯卡：由消息-资讯搬到家（替代原交流社区） ── */
+function renderHomeNews(){
+  const feed=document.getElementById('homeNewsFeed');
+  if(!feed) return;
+  const byId={};
+  NEWS_ITEMS.forEach(function(item){ byId[item.id]=item; });
+  // 精选热榜（红色序号）+ 紧随两条最新：保持资讯页一致的排序
+  const featured=[
+    {id:'n6', rank:1},
+    {id:'n7', rank:2},
+    {id:'n8', rank:3}
+  ];
+  const latest=['n1','n2'];
+  function newsRow(item, rank){
+    return '<article class="home-news-row" onclick="openHomeNewsDetail(\''+item.id+'\')">'
+      + '<div class="home-news-top">'
+      + (rank ? '<i class="home-news-rank">'+rank+'</i>' : '')
+      + '<h4 class="home-news-title">'+item.title+'</h4></div>'
+      + '<p class="home-news-summary">'+item.summary+'</p>'
+      + '<div class="home-news-meta"><span>'+item.src+'</span><span>'+item.time+'</span>'
+      + '<span class="stats">'+item.comment+' 评论 · '+item.like+' 点赞</span></div>'
+      + '</article>';
+  }
+  // 每日收评 | 公告精选：双卡并排、同高对齐，放在列表之前
+  const focus='<div class="home-news-focus">'
+    + '<div class="home-news-focus-card">'
+    + '<div class="home-news-focus-top"><span class="home-news-focus-tag">每日收评</span>'
+    + '<span class="home-news-focus-meta">01-24 14:58</span></div>'
+    + '<div class="home-news-idx-row"><span>上证指数</span><b class="up">1.08%</b></div>'
+    + '<div class="home-news-idx-row"><span>深证成指</span><b class="up">1.59%</b></div>'
+    + '<div class="home-news-focus-title">收评：三大指数均涨超1% 全市场超百股涨停</div>'
+    + '</div>'
+    + '<div class="home-news-focus-card">'
+    + '<div class="home-news-focus-top"><span class="home-news-focus-tag">公告精选</span>'
+    + '<span class="home-news-focus-meta">8分钟前</span></div>'
+    + '<div class="home-news-stock"><span class="home-news-stock-name">恒为科技</span></div>'
+    + '<div class="home-news-focus-title">超节点业务仍处客户验证阶段</div>'
+    + '</div>'
+    + '</div>';
+  feed.innerHTML = focus
+    + '<div class="home-news-group-title">精选热榜</div>'
+    + featured.map(function(o){ return newsRow(byId[o.id], o.rank); }).join('')
+    + '<div class="home-news-group-title">最新资讯</div>'
+    + latest.map(function(id){ return newsRow(byId[id], 0); }).join('');
+}
+
+// 首页"更多&gt;"：打开资讯完整列表（消息页壳 + 搜索）
+function openHomeNewsList(){
+  const page=document.getElementById('messagePage');
+  if(!page) return;
+  messageViewStack=[];
+  messageCurrentView={type:'newsList'};
+  page.classList.add('news-view');
+  renderNewsMain();
+  page.classList.add('open');
+}
+
+// 首页资讯行：直接打开该条资讯详情
+function openHomeNewsDetail(id){
+  const page=document.getElementById('messagePage');
+  if(!page) return;
+  messageViewStack=[];
+  messageCurrentView={type:'newsDetail', id:id};
+  page.classList.add('news-view');
+  renderNewsDetail(id, false);
+  page.classList.add('open');
+}
+
+document.addEventListener('DOMContentLoaded', renderHomeNews);
 
 const STOCK_DETAIL_DATA = {
   zhongke: {
@@ -10904,7 +11893,7 @@ renderMacroCalendar();
 
 const MACRO_CB={
   cn:{
-    name:'中国', rate:'3.00%', bp:'0bp', chgDate:'2026-05-20', nextDate:'待定',
+    name:'中国', rate:'1.25%', bp:'0bp', chgDate:'2026-11-02', chgDateFull:true, nextDate:'待定',
     dot:null,
     policy:{
       title:'中国人民银行货币政策委员会2026年第二季度（总第113次）例会于7月4日召开',
@@ -10976,7 +11965,7 @@ const MACRO_CB={
         {t:'省分行负责同志列席会议。',m:0}
       ]
     },
-    ask:'请解读中国央行：1年期LPR维持3.00%不变，市场预计后续仍有降息空间，对A股和债券市场有什么影响？'
+    ask:'请解读中国央行：央行隔夜逆回购操作利率为1.25%，与前一次有效利率持平，市场预计后续仍有降息空间，对A股和债券市场有什么影响？'
   },
   us:{
     name:'美国', rate:'3.75%', bp:'-25bp', chgDate:'2026-07-30', nextDate:'09-17',
@@ -11082,7 +12071,7 @@ function cbCardHTML(r){
     +'<div class="macro-cb-top"><span class="macro-cb-country">'+c.name+'</span></div>'
     +'<div class="macro-cb-rate">'+c.rate+'</div>'
     +'<span class="macro-cb-bp'+(c.bp.indexOf('-')===0?' down':(c.bp==='0bp'?'':' up'))+'">'+c.bp+'</span>'
-    +'<div class="macro-cb-meta"><span>变动 '+cbDateText(c.chgDate)+'</span><span>下次 '+c.nextDate+'</span></div>'
+    +'<div class="macro-cb-meta"><span>变动 '+(c.chgDateFull?c.chgDate:cbDateText(c.chgDate))+'</span><span>下次 '+c.nextDate+'</span></div>'
     +'</div>';
 }
 
@@ -13139,7 +14128,6 @@ function initRevokeCancelFlow(){
 
 document.addEventListener('DOMContentLoaded', initRevokeCancelFlow);
 
-
 function getCurrentChatReturnTarget(){
   const standalone=document.getElementById('standaloneScenePage');
   const standaloneBody=document.getElementById('standaloneSceneBody');
@@ -14072,7 +15060,7 @@ function demoReply(input){
   if(t.includes('电池')||t.includes('板块')||t.includes('热门'))
     return '**电池龙头及热门板块**\n\n**电池龙头**：宁德时代(300750)、亿纬锂能(300014)、国轩高科(002074)\n\n**近期热门**：\n* **人工智能** — AI大模型国产替代，算力+应用活跃\n* **新能源车** — 出口超预期，比亚迪海外战略突破\n* **半导体** — 国产化政策持续加码\n\n以上仅供参考。';
   if(t.includes('央行')||t.includes('利率')||t.includes('美联储')||t.includes('lpr'))
-    return '**利率观察 · AI解读（演示预设）**\n\n**结论判断**：美联储9月降息预期升温，市场已定价年内进一步宽松；中国央行保持定力，稳增长诉求下四季度仍有降息空间。\n\n**核心逻辑**：\n* 美国：通胀回落叠加就业降温，9月17日议息降息25bp至3.25%-3.50%的概率过半\n* 中国：1年期LPR维持3.00%，后续调整取决于经济修复与汇率约束\n* 中美利差变化将影响汇率与外资流向\n\n**关注要点**：\n* 下次议息/公布日是否兑现市场预期\n* 点阵图与市场隐含路径的偏离程度\n\n正式版将结合实时利率与路径概率生成完整解读。\n\n以上仅供参考，不构成投资建议。';
+    return '**利率观察 · AI解读（演示预设）**\n\n**结论判断**：美联储9月降息预期升温，市场已定价年内进一步宽松；中国央行保持定力，稳增长诉求下四季度仍有降息空间。\n\n**核心逻辑**：\n* 美国：通胀回落叠加就业降温，9月17日议息降息25bp至3.25%-3.50%的概率过半\n* 中国：隔夜逆回购操作利率1.25%、本次变动0bp，后续调整取决于经济修复与汇率约束\n* 中美利差变化将影响汇率与外资流向\n\n**关注要点**：\n* 下次议息/公布日是否兑现市场预期\n* 点阵图与市场隐含路径的偏离程度\n\n正式版将结合实时利率与路径概率生成完整解读。\n\n以上仅供参考，不构成投资建议。';
   if(t.includes('解读中国经济')){
     return '**解读中国经济 · AI解读（演示预设）**\n\n**口径说明**：以下基于中国统计制度下的核心指标（实际GDP当季同比、制造业PMI、CPI、M2、货物出口等），不与其他国家同指标直接比较绝对值。\n\n**当前状态**：实际GDP当季同比5.3%但环比走弱、零售偏强，需求信号分化；制造业PMI 50.3重回扩张线上方；全国城镇调查失业率5.3%平稳；CPI 0.7%温和；M2 9.0%平稳；货物出口当月同比7.4%加快。\n\n**方向判断**：生产与外需偏强，内生增长动能待巩固，整体呈"弱复苏、待扩散"格局。\n\n**下一观察点**：\n* GDP当季同比与季调环比能否同步企稳\n* PMI新订单与PPI价格的传导\n* 社融与政府债券融资节奏\n\n正式版将结合实时数据生成完整解读。\n\n以上仅供参考，不构成投资建议。';
   }
@@ -14231,7 +15219,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }, 80);
   }, { passive: true });
 });
-
 
 // ── 事件详情页配置与开关 ──
 const EVENT_DETAIL_CONFIG = {
@@ -14583,7 +15570,6 @@ function expandEventInfo(type){
   resizeCarousel(currentSlide);
 }
 
-
 // ── 自选消息详情页内容配置 ──
 const REMIND_DETAILS = {
   morning: {
@@ -14796,8 +15782,6 @@ function showWatchlistState(node){
   if(wrap) wrap.scrollTop=0;
 }
 
-
-
 // ── 早盘个股关注轮播 ──────────────────────────────────────────────
 // 设计原则：用 JS 把每张 slide 的宽度设成容器的像素值，
 // 完全绕开 CSS % 在 flex 嵌套场景下的解析不稳定问题。
@@ -14888,8 +15872,6 @@ document.addEventListener('DOMContentLoaded', function(){
     }, 80);
   }, { passive: true });
 });
-
-
 
 </script>
 </body>
