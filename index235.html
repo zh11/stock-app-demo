@@ -1942,6 +1942,62 @@
       line-height: 1.6;
     }
 
+    .algo-price-current {
+      margin: 0 0 4px;
+      color: #3b414b;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .algo-price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      min-height: 28px;
+      color: #3b414b;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .algo-price-grid > span:first-child {
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .algo-price-grid > span:nth-child(2) {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .algo-price-grid > span:last-child {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .algo-price-grid-head {
+      color: #9aa1ab;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .algo-price-growth {
+      color: #17900d;
+      font-weight: 600;
+    }
+
+    .algo-price-growth::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-right: 3px;
+      border-radius: 50%;
+      background: currentColor;
+      vertical-align: middle;
+    }
+
     .algo-price-entry {
       display: flex;
       align-items: center;
@@ -7632,10 +7688,19 @@ body.chat-open{overflow:hidden}
     <div class="algo-diagnosis-body">
       <div class="algo-diagnosis-title" id="algoPriceTitle">计算预期基准股价</div>
       <div class="algo-price-box algo-price-detail-box" aria-label="计算预期基准股价">
-        <div class="algo-price-row">按当前股价xx.xx元买入</div>
-        <div class="algo-price-row">2026年末基准股价上涨xx.xx%，为xx.xx元</div>
-        <div class="algo-price-row">2027年末基准股价上涨xx.xx%，为xx.xx元</div>
-        <div class="algo-price-row">2028年末基准股价上涨xx.xx%，为xx.xx元</div>
+        <div class="algo-price-current">按当前股价xx.xx元买入</div>
+        <div class="algo-price-grid algo-price-grid-head">
+          <span>年份</span><span>基准涨幅</span><span>预测股价</span>
+        </div>
+        <div class="algo-price-grid">
+          <span>2026年末</span><span class="algo-price-growth">xx.xx%</span><span>xx.xx元</span>
+        </div>
+        <div class="algo-price-grid">
+          <span>2027年末</span><span class="algo-price-growth">xx.xx%</span><span>xx.xx元</span>
+        </div>
+        <div class="algo-price-grid">
+          <span>2028年末</span><span class="algo-price-growth">xx.xx%</span><span>xx.xx元</span>
+        </div>
       </div>
     </div>
     <div class="algo-diagnosis-actions">
