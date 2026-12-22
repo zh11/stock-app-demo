@@ -2020,8 +2020,33 @@
       opacity: .65;
     }
 
-    .algo-price-mask {
+    .algo-price-page {
+      position: absolute;
+      inset: 0;
       z-index: 1600;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fff;
+      transform: translateX(100%);
+      transition: transform .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    .algo-price-page.open {
+      transform: translateX(0);
+    }
+
+    .algo-price-page-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 14px 40px;
+      background: #fff;
+    }
+
+    .algo-price-page-scroll::-webkit-scrollbar {
+      width: 0;
     }
 
     .algo-price-detail-box {
@@ -7658,7 +7683,7 @@ body.chat-open{overflow:hidden}
     <div class="algo-diagnosis-body">
       <div class="algo-diagnosis-title" id="algoDiagnosisTitle">温馨提示</div>
       <p class="algo-diagnosis-text">股票名称（股票代码）因预期业绩波动太大，暂不完全适合“算法诊股”。</p>
-      <button class="algo-price-entry" type="button" aria-label="可计算预期基准股价" aria-haspopup="dialog" onclick="openAlgoPriceDialog()">可计算预期基准股价&gt;&gt;</button>
+      <button class="algo-price-entry" type="button" aria-label="可计算预期基准股价" onclick="openAlgoPricePage()">可计算预期基准股价&gt;&gt;</button>
       <div class="algo-pe-box" aria-label="预测市盈率">
         <div class="algo-pe-title">预测市盈率</div>
         <div class="algo-pe-row"><span>2026年</span><strong>xx.xx倍</strong></div>
@@ -7682,29 +7707,35 @@ body.chat-open{overflow:hidden}
   </div>
 </div>
 
-<div class="algo-diagnosis-mask algo-price-mask" id="algoPriceDialog" role="dialog" aria-modal="true" aria-labelledby="algoPriceTitle" onclick="closeAlgoPriceDialog(event)">
-  <div class="algo-diagnosis-dialog" onclick="event.stopPropagation()">
-    <button class="algo-diagnosis-close" type="button" aria-label="关闭" onclick="closeAlgoPriceDialog()">&times;</button>
-    <div class="algo-diagnosis-body">
-      <div class="algo-diagnosis-title" id="algoPriceTitle">计算预期基准股价</div>
-      <div class="algo-price-box algo-price-detail-box" aria-label="计算预期基准股价">
-        <div class="algo-price-current">按当前股价xx.xx元买入</div>
-        <div class="algo-price-grid algo-price-grid-head">
-          <span>年份</span><span>基准涨幅</span><span>预测股价</span>
-        </div>
-        <div class="algo-price-grid">
-          <span>2026年末</span><span class="algo-price-growth">xx.xx%</span><span>xx.xx元</span>
-        </div>
-        <div class="algo-price-grid">
-          <span>2027年末</span><span class="algo-price-growth">xx.xx%</span><span>xx.xx元</span>
-        </div>
-        <div class="algo-price-grid">
-          <span>2028年末</span><span class="algo-price-growth">xx.xx%</span><span>xx.xx元</span>
-        </div>
-      </div>
+<div class="algo-price-page" id="algoPricePage" role="region" aria-labelledby="algoPricePageTitle" aria-hidden="true" inert>
+  <div class="app-statusbar red">
+    <span>09:42</span>
+    <div class="app-statusbar-icons">
+      <span class="app-signal"></span>
+      <span class="app-wifi"><i></i></span>
+      <span class="app-battery"></span>
     </div>
-    <div class="algo-diagnosis-actions">
-      <button type="button" onclick="closeAlgoPriceDialog()">知道了</button>
+  </div>
+  <div class="smart-pick-header">
+    <button class="smart-pick-back algo-price-back" type="button" aria-label="返回" onclick="closeAlgoPricePage()"></button>
+    <div class="smart-pick-title" id="algoPricePageTitle">计算预期基准股价</div>
+    <div></div>
+  </div>
+  <div class="algo-price-page-scroll">
+    <div class="algo-price-box algo-price-detail-box" aria-label="计算预期基准股价">
+      <div class="algo-price-current">按当前股价xx.xx元买入</div>
+      <div class="algo-price-grid algo-price-grid-head">
+        <span>年份</span><span>基准涨幅</span><span>预测股价</span>
+      </div>
+      <div class="algo-price-grid">
+        <span>2026年末</span><span class="algo-price-growth">xx.xx%</span><span>xx.xx元</span>
+      </div>
+      <div class="algo-price-grid">
+        <span>2027年末</span><span class="algo-price-growth">xx.xx%</span><span>xx.xx元</span>
+      </div>
+      <div class="algo-price-grid">
+        <span>2028年末</span><span class="algo-price-growth">xx.xx%</span><span>xx.xx元</span>
+      </div>
     </div>
   </div>
 </div>
@@ -9906,27 +9937,45 @@ function getMessageCategory(id){
   return MESSAGE_CATEGORIES.find(function(item){ return item.id===id; });
 }
 
-function openAlgoPriceDialog(){
-  const dialog=document.getElementById('algoPriceDialog');
-  if(dialog) dialog.classList.add('active');
+function openAlgoPricePage(){
+  const page=document.getElementById('algoPricePage');
+  if(!page) return;
+  const main=document.getElementById('algoDiagnosisDialog');
+  page.inert=false;
+  page.classList.add('open');
+  page.setAttribute('aria-hidden','false');
+  const back=page.querySelector('.algo-price-back');
+  if(back) back.focus({preventScroll:true});
+  if(main){
+    main.setAttribute('aria-hidden','true');
+    main.inert=true;
+  }
 }
 
-function closeAlgoPriceDialog(event){
-  if(event && event.target && event.currentTarget && event.target!==event.currentTarget) return;
-  const dialog=document.getElementById('algoPriceDialog');
-  if(dialog) dialog.classList.remove('active');
+function closeAlgoPricePage(restoreFocus){
+  const page=document.getElementById('algoPricePage');
+  if(!page || !page.classList.contains('open')) return;
+  const main=document.getElementById('algoDiagnosisDialog');
+  if(main){
+    main.removeAttribute('aria-hidden');
+    main.inert=false;
+  }
+  const entry=document.querySelector('.algo-price-entry');
+  if(restoreFocus!==false && entry) entry.focus({preventScroll:true});
+  page.classList.remove('open');
+  page.setAttribute('aria-hidden','true');
+  page.inert=true;
 }
 
 function openAlgoDiagnosisDialog(){
-  closeAlgoPriceDialog();
+  closeAlgoPricePage(false);
   const dialog=document.getElementById('algoDiagnosisDialog');
   if(dialog) dialog.classList.add('active');
 }
 
 function closeAlgoDiagnosisDialog(event){
   if(event && event.target && event.currentTarget && event.target!==event.currentTarget) return;
-  const dialog=document.getElementById('algoPriceDialog');
-  if(dialog) dialog.classList.remove('active');
+  closeAlgoPricePage(false);
   const dialogMain=document.getElementById('algoDiagnosisDialog');
   if(dialogMain) dialogMain.classList.remove('active');
 }
