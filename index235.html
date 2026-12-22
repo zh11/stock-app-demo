@@ -1983,8 +1983,19 @@
     }
 
     .algo-price-growth {
-      color: #17900d;
       font-weight: 600;
+    }
+
+    .algo-price-growth-down {
+      color: #17900d;
+    }
+
+    .algo-price-growth-flat {
+      color: #8b929c;
+    }
+
+    .algo-price-growth-up {
+      color: #f52a20;
     }
 
     .algo-price-growth::before {
@@ -7728,13 +7739,13 @@ body.chat-open{overflow:hidden}
         <span>年份</span><span>基准涨幅</span><span>预测股价</span>
       </div>
       <div class="algo-price-grid">
-        <span>2026年末</span><span class="algo-price-growth">xx.xx%</span><span>xx.xx元</span>
+        <span>2026年末</span><span class="algo-price-growth algo-price-growth-down">-xx.xx%</span><span>xx.xx元</span>
       </div>
       <div class="algo-price-grid">
-        <span>2027年末</span><span class="algo-price-growth">xx.xx%</span><span>xx.xx元</span>
+        <span>2027年末</span><span class="algo-price-growth algo-price-growth-flat">0%</span><span>xx.xx元</span>
       </div>
       <div class="algo-price-grid">
-        <span>2028年末</span><span class="algo-price-growth">xx.xx%</span><span>xx.xx元</span>
+        <span>2028年末</span><span class="algo-price-growth algo-price-growth-up">xx.xx%</span><span>xx.xx元</span>
       </div>
     </div>
   </div>
