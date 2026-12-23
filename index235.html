@@ -2020,6 +2020,97 @@
       opacity: .65;
     }
 
+    .algo-valuation-section {
+      margin-top: 18px;
+    }
+
+    .algo-valuation-title {
+      margin: 0 0 10px;
+      color: #2b3036;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .algo-valuation-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    .algo-valuation-table-wrap::-webkit-scrollbar {
+      height: 0;
+    }
+
+    .algo-valuation-table {
+      width: 100%;
+      min-width: 340px;
+      border-collapse: collapse;
+      table-layout: fixed;
+      color: #3b414b;
+      font-size: 11px;
+    }
+
+    .algo-valuation-table th,
+    .algo-valuation-table td {
+      padding: 7px 2px;
+      border-left: 1px solid #c4c9d1;
+      border-right: 1px solid #c4c9d1;
+      text-align: center;
+      vertical-align: middle;
+      font-weight: 500;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .algo-valuation-table thead th {
+      padding: 8px 2px;
+      border-top: 1px solid #aeb4bd;
+      border-bottom: 1px solid #aeb4bd;
+      background: #fdeae3;
+      color: #3b414b;
+      font-weight: 700;
+    }
+
+    .algo-valuation-table tbody tr:last-child th,
+    .algo-valuation-table tbody tr:last-child td {
+      border-bottom: 1px solid #aeb4bd;
+    }
+
+    .algo-valuation-table tbody th {
+      font-weight: 500;
+    }
+
+    .algo-valuation-table .algo-valuation-sub {
+      display: block;
+      margin-top: 1px;
+      font-size: 10px;
+      line-height: 1.1;
+    }
+
+    .algo-finance-entry {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 44px;
+      margin: 6px 0 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #4b81e6;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .algo-finance-entry:active {
+      opacity: .65;
+    }
+
     .algo-price-page {
       position: absolute;
       inset: 0;
@@ -2128,6 +2219,61 @@
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
+    }
+
+    .finance-metric-mask {
+      z-index: 1700;
+    }
+
+    .finance-metric-dialog {
+      max-width: 318px;
+    }
+
+    .finance-metric-body {
+      padding: 20px 20px 10px;
+    }
+
+    .finance-metric-title {
+      margin-bottom: 4px;
+    }
+
+    .finance-metric-type {
+      margin: 0 0 16px;
+      color: #8b929c;
+      font-size: 12px;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .finance-metric-list {
+      color: #3b414b;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .finance-metric-row {
+      margin: 0 0 5px;
+    }
+
+    .finance-metric-label {
+      color: #8b929c;
+    }
+
+    .finance-metric-value,
+    .finance-metric-ref {
+      color: #3b414b;
+    }
+
+    .finance-metric-conclusion {
+      margin-top: 10px;
+      color: #3b414b;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .finance-metric-actions {
+      border-top: 0;
     }
 
     .dual-cards {
@@ -7737,6 +7883,64 @@ body.chat-open{overflow:hidden}
         <span>2028年末</span><span class="algo-price-growth algo-price-growth-up">xx.xx%</span><span>xx.xx元</span>
       </div>
     </div>
+    <div class="algo-valuation-section">
+      <div class="algo-valuation-title">基准估值推演表</div>
+      <div class="algo-valuation-table-wrap">
+        <table class="algo-valuation-table" aria-label="基准估值推演表">
+          <colgroup>
+            <col style="width:16%">
+            <col style="width:17%">
+            <col style="width:16%">
+            <col style="width:18%">
+            <col style="width:33%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">时间</th>
+              <th scope="col">盈利增速<span class="algo-valuation-sub">（%）</span></th>
+              <th scope="col">盈利<span class="algo-valuation-sub">（亿）</span></th>
+              <th scope="col">基准市盈率<span class="algo-valuation-sub">SPE</span></th>
+              <th scope="col">基准估值<span class="algo-valuation-sub">（亿）</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">2026末</th><td>xx.xx%</td><td>xx.xx</td><td>xx.xx</td><td>xx.xx</td></tr>
+            <tr><th scope="row">2027末</th><td>xx.xx%</td><td>xx.xx</td><td>xx.xx</td><td>xx.xx</td></tr>
+            <tr><th scope="row">2028末</th><td>xx.xx%</td><td>xx.xx</td><td>xx.xx</td><td>xx.xx</td></tr>
+            <tr><th scope="row">2029末</th><td>xx.xx%</td><td>xx.xx</td><td>xx.xx</td><td>xx.xx</td></tr>
+            <tr><th scope="row">2030末</th><td>xx.xx%</td><td>xx.xx</td><td>xx.xx</td><td>xx.xx</td></tr>
+            <tr><th scope="row">2031末</th><td>xx.xx%</td><td>xx.xx</td><td>xx.xx</td><td>xx.xx</td></tr>
+            <tr><th scope="row">2032末</th><td>xx.xx%</td><td>xx.xx</td><td>xx.xx</td><td>xx.xx</td></tr>
+            <tr><th scope="row">2033末</th><td>xx.xx%</td><td>xx.xx</td><td>xx.xx</td><td>xx.xx</td></tr>
+            <tr><th scope="row">2034末</th><td>xx.xx%</td><td>xx.xx</td><td>xx.xx</td><td>xx.xx</td></tr>
+            <tr><th scope="row">2035末</th><td>xx.xx%</td><td>xx.xx</td><td>xx.xx</td><td>xx.xx</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="algo-finance-entry" type="button" aria-label="重要财务指标" aria-haspopup="dialog" onclick="openFinanceMetricDialog()">重要财务指标&gt;&gt;</button>
+    </div>
+  </div>
+</div>
+
+<div class="algo-diagnosis-mask finance-metric-mask" id="financeMetricDialog" role="dialog" aria-modal="true" aria-labelledby="financeMetricTitle" onclick="closeFinanceMetricDialog(event)">
+  <div class="algo-diagnosis-dialog finance-metric-dialog" onclick="event.stopPropagation()">
+    <div class="algo-diagnosis-body finance-metric-body">
+      <div class="algo-diagnosis-title finance-metric-title" id="financeMetricTitle">重要财务指标</div>
+      <div class="finance-metric-type">成长股</div>
+      <div class="finance-metric-list">
+        <div class="finance-metric-row"><span class="finance-metric-label">未来三年预期盈利增长率：</span><span class="finance-metric-value">xx.xx%</span><span class="finance-metric-ref">（10%）</span></div>
+        <div class="finance-metric-row"><span class="finance-metric-label">未来三年预期净资产收益率：</span><span class="finance-metric-value">—</span><span class="finance-metric-ref">（10%）</span></div>
+        <div class="finance-metric-row"><span class="finance-metric-label">未来三年预期毛利率：</span><span class="finance-metric-value">—</span><span class="finance-metric-ref">（20%）</span></div>
+        <div class="finance-metric-row"><span class="finance-metric-label">资产负债率：</span><span class="finance-metric-value">xx.xx%</span><span class="finance-metric-ref">（60%）</span></div>
+        <div class="finance-metric-row"><span class="finance-metric-label">净利润现金含量：</span><span class="finance-metric-value">xx.xx</span><span class="finance-metric-ref">（0.2）</span></div>
+        <div class="finance-metric-row"><span class="finance-metric-label">三年平均分红率：</span><span class="finance-metric-value">—</span><span class="finance-metric-ref">（10%）</span></div>
+        <div class="finance-metric-row"><span class="finance-metric-label">当前市值：</span><span class="finance-metric-value">xx.xx亿</span><span class="finance-metric-ref">（0亿）</span></div>
+      </div>
+      <div class="finance-metric-conclusion">结论：部分指标有偏差</div>
+    </div>
+    <div class="algo-diagnosis-actions finance-metric-actions">
+      <button type="button" onclick="closeFinanceMetricDialog()">知道了</button>
+    </div>
   </div>
 </div>
 
@@ -9955,6 +10159,8 @@ function openAlgoPricePage(){
 function closeAlgoPricePage(restoreFocus){
   const page=document.getElementById('algoPricePage');
   if(!page || !page.classList.contains('open')) return;
+  const finance=document.getElementById('financeMetricDialog');
+  if(finance) finance.classList.remove('active');
   const main=document.getElementById('algoDiagnosisDialog');
   if(main){
     main.removeAttribute('aria-hidden');
@@ -9965,6 +10171,33 @@ function closeAlgoPricePage(restoreFocus){
   page.classList.remove('open');
   page.setAttribute('aria-hidden','true');
   page.inert=true;
+}
+
+function openFinanceMetricDialog(){
+  const dialog=document.getElementById('financeMetricDialog');
+  if(!dialog) return;
+  const page=document.getElementById('algoPricePage');
+  dialog.classList.add('active');
+  const action=dialog.querySelector('.finance-metric-actions button');
+  if(action) action.focus({preventScroll:true});
+  if(page){
+    page.setAttribute('aria-hidden','true');
+    page.inert=true;
+  }
+}
+
+function closeFinanceMetricDialog(event){
+  if(event && event.target && event.currentTarget && event.target!==event.currentTarget) return;
+  const dialog=document.getElementById('financeMetricDialog');
+  if(!dialog || !dialog.classList.contains('active')) return;
+  const page=document.getElementById('algoPricePage');
+  dialog.classList.remove('active');
+  if(page && page.classList.contains('open')){
+    page.removeAttribute('aria-hidden');
+    page.inert=false;
+    const entry=page.querySelector('.algo-finance-entry');
+    if(entry) entry.focus({preventScroll:true});
+  }
 }
 
 function openAlgoDiagnosisDialog(){
