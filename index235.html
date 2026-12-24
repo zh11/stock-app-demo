@@ -6971,6 +6971,44 @@ body.chat-open{overflow:hidden}
   .macro-dev-note { display: none !important; }
 }
 
+/* 消息页开发说明：仅在消息列表/详情页打开时显示在手机右侧 */
+.message-dev-note {
+  position: fixed;
+  z-index: 3000;
+  top: 110px;
+  left: calc(50% + 220px);
+  width: min(430px, calc(50vw - 230px));
+  max-height: calc(100vh - 140px);
+  overflow: auto;
+  display: none;
+  background: #fff;
+  border: 2px solid #ff4b52;
+  border-radius: 12px;
+  padding: 14px 18px 16px;
+  box-shadow: 0 10px 32px rgba(0,0,0,.1);
+}
+.message-dev-note.visible { display: block; }
+.message-dev-note-title {
+  color: #ff4b52;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.message-dev-note-body {
+  margin: 0;
+  text-align: left;
+  font-family: Consolas, "Courier New", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  color: #444;
+}
+.message-dev-note-sub {
+  padding-left: 16px;
+}
+@media (max-width: 860px) {
+  .message-dev-note { display: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -9417,6 +9455,18 @@ body.chat-open{overflow:hidden}
     <div class="macro-dev-note-body" id="macroDevNoteBody"></div>
   </aside>
 
+  <aside class="message-dev-note" id="messageDevNoteAside" aria-label="消息页开发说明">
+    <div class="message-dev-note-title">消息页开发说明</div>
+    <div class="message-dev-note-body">
+      <div>· 主界面列表与列表内容页均按时间倒序排列，最新消息置前。</div>
+      <div>· 消息历史记录仅保留最近半年。</div>
+      <div>· 时间显示遵循【通知】消息展示规则：</div>
+      <div class="message-dev-note-sub">今天：HH:MM</div>
+      <div class="message-dev-note-sub">昨天及以前（同年）：MM-DD HH:MM</div>
+      <div class="message-dev-note-sub">不同年份：YYYY-MM-DD HH:MM</div>
+    </div>
+  </aside>
+
 <!-- Settings -->
 <div class="settings-overlay" id="settingsPanel">
   <div class="settings-card">
@@ -10443,6 +10493,14 @@ function updateHomeMsgBadge(){
 
 document.addEventListener('DOMContentLoaded', updateHomeMsgBadge);
 
+function syncMessageDevNote(){
+  const page=document.getElementById('messagePage');
+  const note=document.getElementById('messageDevNoteAside');
+  if(!note) return;
+  const show=!!page && page.classList.contains('open') && !page.classList.contains('news-view');
+  note.classList.toggle('visible', show);
+}
+
 function openMessageCenter(){
   const page=document.getElementById('messagePage');
   if(!page) return;
@@ -10451,6 +10509,7 @@ function openMessageCenter(){
   page.classList.remove('news-view');
   switchMessageTab('notice');
   page.classList.add('open');
+  syncMessageDevNote();
 }
 
 function closeMessageCenter(){
@@ -10466,6 +10525,7 @@ function closeMessageCenter(){
   }
   page.classList.remove('news-view');
   page.classList.remove('open');
+  syncMessageDevNote();
 }
 
 function switchMessageTab(tab){
@@ -10538,6 +10598,7 @@ function renderMessageMain(pushState){
       + '</div>'
       + '</section>';
   }).join('');
+  syncMessageDevNote();
 }
 
 function renderMessageDetail(id, pushState){
@@ -10557,6 +10618,7 @@ function renderMessageDetail(id, pushState){
           + (item.jump  ? '<div class="tk-rule-link">查看详情&gt;&gt;</div>' : '')
           + '</section>';
       }).join('');
+  syncMessageDevNote();
 }
 
 function toggleMessageItemRead(index){
@@ -10745,6 +10807,7 @@ function renderNewsMain(){
     + focus
     + '<div class="home-news-group-title">最新资讯</div>'
     + latest.join('');
+  syncMessageDevNote();
 }
 
 function renderNewsDetail(id, pushState){
@@ -10761,6 +10824,7 @@ function renderNewsDetail(id, pushState){
     + '<div class="tk-news-detail-body">'+paras+'</div>'
     + '<div class="tk-news-detail-foot"><span>评论 '+item.comment+'</span><span>点赞 '+item.like+'</span></div>'
     + '</div>';
+  syncMessageDevNote();
 }
 
 function filterNews(query){
